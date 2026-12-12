@@ -1,0 +1,21 @@
+{
+  "id": "./",
+  "name": "BARMASTER",
+  "short_name": "BARMASTER",
+  "description": "Recetas, técnicas y herramientas de coctelería.",
+  "lang": "es",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0e0c0a",
+  "theme_color": "#0e0c0a",
+  "icons": [
+    {
+      "src": "./icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
