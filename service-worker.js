@@ -1,4 +1,4 @@
-const CACHE_NAME = 'barmaster-shell-v2';
+const CACHE_NAME = 'barmaster-shell-v3';
 const BASE_URL = self.registration.scope;
 const SHELL_FILES = [
   new URL('./', BASE_URL).href,
