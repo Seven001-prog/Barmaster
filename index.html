@@ -499,6 +499,22 @@ const extraVerifiedPhotoURLs={
 };
 R.filter(r=>extraVerifiedPhotoURLs[r.es]).forEach(r=>{r.photo=extraVerifiedPhotoURLs[r.es];});
 
+
+/* Fotos para los cócteles restantes con referencias visuales específicas. */
+const lastVerifiedPhotoURLs={
+'Grand Margarita':'https://rubensmariscosandmexicangrill.com/pluto-images/funnel/images/ed7a5928-dc23-449c-b58c-ec023d9253ce?fit=cover&w=810',
+'Martinez':'https://cdn.shopify.com/s/files/1/0843/1498/0660/files/Martinez_Recipe_480x480.png?v=1712627915',
+'Café irlandés':'https://static.recitail.com/images/cocktails/irish-coffee/1024x1024.jpg',
+'Jagerita':'https://www.bar-genie.com/wp-content/uploads/2019/12/Jagreita-Coctail-recipe-Bar-Genie.png',
+'Daiquiri de vainilla y toronja':'https://twodriftersrum.com/cdn/shop/articles/TwoDrfitersCocktail-grapefruit-daiquiri-9-min.jpg?v=1631296096',
+'Negroni Portugués':'https://www.taylor.pt/content/uploads/maingallery/crops/3071_big_1591004265.jpg',
+'Maracuyá Sour (con coctelera)':'https://mybartender.com/wp-content/uploads/2025/05/Maracuya-Sour.png',
+'Cóctel de maracuyá sin alcohol (virgen)':'https://mybartender.com/wp-content/uploads/2025/05/Maracuya-Sour.png',
+'Shirley Temple':'https://www.finedininglovers.com/sites/default/files/styles/1_1_768x768/public/2026-01/shirley-temple-cocktail.jpg.webp?h=a6aa1fcb&itok=LqIhYgMA',
+'Piña Colada sin alcohol':'https://snapcalorie-webflow-website.s3.us-east-2.amazonaws.com/media/food_pics_v2/medium/virgin_pina_colada.jpg'
+};
+R.filter(r=>lastVerifiedPhotoURLs[r.es]).forEach(r=>{r.photo=lastVerifiedPhotoURLs[r.es];});
+
 draw();
 </script><script>
 if ('serviceWorker' in navigator) {
