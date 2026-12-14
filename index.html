@@ -462,6 +462,30 @@ const familyVariantPhotoURLs={
 };
 R.filter(r=>familyVariantPhotoURLs[r.es]).forEach(r=>{r.photo=familyVariantPhotoURLs[r.es];});
 
+
+/* Fotografías de clásicos y cócteles pendientes, seleccionadas por presentación y cristalería. */
+const remainingClassicPhotoURLs={
+'French Connection':'https://www.bernabei.it/media/mixology/french%20connection.jpg',
+'Mai Tai':'https://hospitalitycareerprofile.com/uploads/images/202605/image_16x9_69fcc941b4be0.webp',
+'Lemon Drop Martini':'https://officialcocktails.com/cocktail-images/lemon_drop_martini.jpeg',
+'Aviation':'https://recipe.awesomedrinks.com/media/thumbnails/cocktails/aviation-cocktail.jpg.700x700_q85_crop.jpg',
+'Café irlandés':'https://www.cocktailwave.com/cocktails/irish-coffee.png',
+'Gin Basil Smash':'https://images.squarespace-cdn.com/content/v1/5fee3ab33fe4fe33db8842f1/e74d515f-368c-41f2-994d-fe5159630568/Gin%2Bbasil%2Bsmash%2Bcocktail%2BBrunch%2BGOD.png',
+'Grasshopper':'https://www.cocktailia.se/images/74/vobjvr-grasshopper-drink-recept-750x750_134x72.jpg',
+'Hemingway Special':'https://cdn.diffords.com/contrib/stock-images/2020/07/5f06f73c8f986.jpg',
+'Horse’s Neck':'https://static-prod.remymartin.com/app/uploads/sites/3/2025/04/remy-martin-cocktails-horses-neck-1x1-250402-01.jpg',
+'New York Sour':'https://i.pinimg.com/originals/8e/05/5d/8e055dad1964bed7c037b9c4483db592.jpg',
+'Rusty Nail':'https://www.tasteselectrepeat.com/cdn/shop/articles/rusty-nail-main.jpg?v=1768503166',
+'Stinger':'https://teresasrecipes.com/images/f29ab0f6-b09f-4a74-862d-931ceccd3309.jpg',
+'South Side':'https://images.cocktailwave.com/southside-cocktail.png',
+'Vieux Carré':'https://pub-96b9f8c4e4604da1800bfe98632d0a67.r2.dev/cocktails/46772702-d17c-4582-8f67-492dc40f873a.jpg',
+'Monkey Gland':'https://images.squarespace-cdn.com/content/v1/5bcccf8b9b7d15579477a125/941c5e90-cb9f-4397-97ac-eb2453617635/Monkey%2BGland.jpg',
+'Old Cuban':'https://drinkch.rokka.io/new-composition-1200/353be0.jpg',
+'Planters Punch':'https://ik.imagekit.io/b3p3m3nts/recipes/00d41b7e-7524-4435-b57b-0c8502afb294/planters-punch-recipe_G7EGjdCdQ.webp',
+'B-52':'https://okdiario.com/img/recetas/2017/04/19/coctel-b-52.jpg'
+};
+R.filter(r=>remainingClassicPhotoURLs[r.es]).forEach(r=>{r.photo=remainingClassicPhotoURLs[r.es];});
+
 draw();
 </script><script>
 if ('serviceWorker' in navigator) {
