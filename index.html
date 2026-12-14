@@ -669,6 +669,55 @@ R.filter(r=>r.es==='Primavera').forEach(r=>{
   r.steps=['Agrega el pisco, el jugo/pulpa de piña y el jugo/pulpa de naranja a la coctelera con hielo.','Agita durante 10–15 segundos y sirve en un tumbler alto con hielo fresco.','Completa con agua mineral al gusto.','Agrega la granadina al final, con el trago ya servido, vertiéndola despacio para conservar el efecto de color.'];
 });
 
+
+/* Auditoría final de coherencia: orden de ingredientes = orden de incorporación descrito en los pasos. */
+const finalServiceOrder={
+  'Café irlandés':['cafe','irish','azucar','crema'],
+  'Sazerac':['absenta','cognac','azucar','peychaud'],
+  'Mint Julep':['menta','azucar','jarabe','bourbon'],
+  'Mojito de frutilla':['menta','lima','fresa','fresa_pure','ron_b','soda'],
+  'Mojito de mango':['jarabe','lima','mango_tr','menta','ron_b','soda'],
+  'Mojito de maracuyá':['menta','lima','jarabe','maracuya_j','ron_b','soda'],
+  'Daiquiri de frutilla':['fresa','ron_b','lima','jarabe'],
+  'Margarita de maracuyá':['maracuya_j','tequila','cointreau'],
+  'Chilcano (Chilcanito)':['pisco','limon','jarabe','ginger_ale','angostura'],
+  'Shirley Temple':['angostura','ginger_ale'],
+  'Tequila Sunrise':['tequila','naranja','angostura'],
+  'Terremoto':['helado_pina','pipeño','granadina'],
+  'Primavera':['pisco_ach','primavera_pina','primavera_naranja','agua_mineral','granadina']
+};
+R.forEach(r=>{
+  const order=finalServiceOrder[r.es];
+  if(!order||!Array.isArray(r.ing)) return;
+  const rank=new Map(order.map((key,i)=>[key,i]));
+  r.ing=r.ing.map((item,i)=>({item,i,rank:rank.has(item[0])?rank.get(item[0]):order.length+i}))
+    .sort((a,b)=>a.rank-b.rank||a.i-b.i).map(x=>x.item);
+});
+R.filter(r=>r.es==='Mint Julep').forEach(r=>{
+  r.steps=['Macera suavemente la menta con el azúcar y el jarabe (o el agua indicada) en el vaso.','Llena con hielo picado y agrega el bourbon.','Remueve bien hasta que el vaso se escarche.'];
+});
+R.filter(r=>r.es==='Mojito de frutilla').forEach(r=>{
+  r.steps=['Macera suavemente la menta, los gajos de lima y las frutillas en el vaso.','Agrega la pulpa o jarabe de frutilla y llena con hielo picado.','Agrega el ron y completa con soda.','Remueve suavemente.'];
+});
+R.filter(r=>r.es==='Mojito de mango').forEach(r=>{
+  r.steps=['En el vaso, agrega el jarabe, el jugo de lima y el mango; macera suavemente.','Agrega la menta y macérala con suavidad.','Llena con hielo, agrega el ron y completa con soda.','Remueve suavemente.'];
+});
+R.filter(r=>r.es==='Mojito de maracuyá').forEach(r=>{
+  r.steps=['Macera suavemente la menta en el vaso.','Agrega el jugo de lima, el jarabe y la pulpa de maracuyá; mezcla bien.','Llena con hielo, agrega el ron y completa con soda.','Remueve suavemente.'];
+});
+R.filter(r=>r.es==='Daiquiri de frutilla').forEach(r=>{
+  r.steps=['Agrega las frutillas a la coctelera y presiónalas suavemente.','Añade el ron blanco, el jugo de lima, el jarabe de goma y hielo.','Agita con fuerza durante unos 10 segundos.','Cuela a una copa cocktail fría.'];
+});
+R.filter(r=>r.es==='Margarita de maracuyá').forEach(r=>{
+  r.steps=['Agrega la pulpa de maracuyá a la coctelera.','Incorpora el tequila y el Cointreau con hielo.','Agita y cuela a una copa cocktail fría.'];
+});
+R.filter(r=>r.es==='Terremoto').forEach(r=>{
+  r.steps=['Coloca el helado de piña en un vaso grande.','Vierte el pipeño blanco bien frío sobre el helado.','Agrega la granadina al final y sirve de inmediato.','No agites: deja que el helado se mezcle lentamente con el pipeño.'];
+});
+R.filter(r=>r.es==='Primavera').forEach(r=>{
+  r.steps=['Agrega el pisco, el jugo/pulpa de piña y el jugo/pulpa de naranja a la coctelera con hielo.','Agita durante 10–15 segundos y sirve en un tumbler alto con hielo fresco.','Completa con agua mineral al gusto.','Agrega la granadina al final, con el trago ya servido, vertiéndola despacio para conservar el efecto de color.'];
+});
+
 draw();
 </script><script>
 if ('serviceWorker' in navigator) {
