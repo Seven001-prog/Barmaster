@@ -469,7 +469,7 @@ const remainingClassicPhotoURLs={
 'Mai Tai':'https://hospitalitycareerprofile.com/uploads/images/202605/image_16x9_69fcc941b4be0.webp',
 'Lemon Drop Martini':'https://officialcocktails.com/cocktail-images/lemon_drop_martini.jpeg',
 'Aviation':'https://recipe.awesomedrinks.com/media/thumbnails/cocktails/aviation-cocktail.jpg.700x700_q85_crop.jpg',
-'Café irlandés':'https://www.cocktailwave.com/cocktails/irish-coffee.png',
+
 'Gin Basil Smash':'https://images.squarespace-cdn.com/content/v1/5fee3ab33fe4fe33db8842f1/e74d515f-368c-41f2-994d-fe5159630568/Gin%2Bbasil%2Bsmash%2Bcocktail%2BBrunch%2BGOD.png',
 'Grasshopper':'https://www.cocktailia.se/images/74/vobjvr-grasshopper-drink-recept-750x750_134x72.jpg',
 'Hemingway Special':'https://cdn.diffords.com/contrib/stock-images/2020/07/5f06f73c8f986.jpg',
@@ -485,6 +485,19 @@ const remainingClassicPhotoURLs={
 'B-52':'https://okdiario.com/img/recetas/2017/04/19/coctel-b-52.jpg'
 };
 R.filter(r=>remainingClassicPhotoURLs[r.es]).forEach(r=>{r.photo=remainingClassicPhotoURLs[r.es];});
+
+
+/* Fotografías adicionales verificadas para clásicos y variantes. */
+const extraVerifiedPhotoURLs={
+'Fernandito':'https://www.mixlio.app/cocktails/img/fernandito.webp',
+'Paper Plane':'https://cdn.twistandtoast.com/uploads/2023/12/Paper-Plane-Cocktail-Recipe-Featuredd_1-3-m-600x900.jpg',
+'Porn Star Martini':'https://image.makewebeasy.net/makeweb/0/vq7Oemz1i/DefaultData/Pornstar_Martini_Web.jpg?v=202405291424',
+'Kir':'https://3.bp.blogspot.com/-FACy1GYzrKI/X0QIl7uafgI/AAAAAAABVAs/0yfayy0r5o8J0Ru3k_7jFAib_tx0iFMXgCLcBGAsYHQ/s1600/kir.jpg',
+'Tipperary':'https://images.cocktailwave.com/tipperary.png',
+'Cin-Cyn':'https://cdn.diffordsguide.com/cocktail/REn1nA/lifestyle/0/1024x.webp',
+'Mudslide':'https://www.signature-taste.com/_next/image?q=85&url=%2Fimages%2Fcocktails%2Fmudslide.webp&w=1920'
+};
+R.filter(r=>extraVerifiedPhotoURLs[r.es]).forEach(r=>{r.photo=extraVerifiedPhotoURLs[r.es];});
 
 draw();
 </script><script>
