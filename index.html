@@ -329,6 +329,58 @@ addLuckiaAliases('Negroni',['Negroni de la casa','Negroni Larios','Negroni Tanqu
 addLuckiaAliases('Old Fashioned',['Old Fashioned Jack 7']);
 addLuckiaAliases('Tom Collins',['Tom Collins de la casa']);
 
+
+/* Ilustraciones naturales para las 19 fichas nuevas de Luckia/Mystic. */
+const luckiaArt={
+'Amaretto Sour':['#c58a43','rocks','citrus'],
+'Chilcano (Chilcanito)':['#d8bd78','highball','lime'],
+'Clavo Oxidado (versión Mystic)':['#a85a27','rocks','clove'],
+'Daiquiri de frutilla':['#d94b58','coupe','strawberry'],
+'Frangelico Cream':['#c5a16f','rocks','nutmeg'],
+'Frutilla Colada':['#e88b9b','hurricane','strawberry'],
+'Mango Colado':['#efa92f','hurricane','mango'],
+'Maracuyá Colada':['#f2d17a','hurricane','passion'],
+'Gin Tonic Larios':['#d9e3ce','wine','lime'],
+'Michelada':['#b86a32','beer','lime'],
+'Mojito Beer':['#d7c47c','highball','mint'],
+'Mojito Bubble':['#e4d7a1','highball','mint'],
+'Mojito Honey':['#c9a15a','highball','mint'],
+'Mojito Jägermeister':['#b68b39','highball','mint'],
+'Ramazzotti Sour':['#d66c83','rocks','citrus'],
+'Ramazzotti Violetto Sour (carta Mystic)':['#bb6c9e','rocks','berries'],
+'Ramazzotti Violetto Spritz':['#aa79bd','wine','lime'],
+'Ramazzotti Violetto Tonic':['#9e82c6','wine','rosemary'],
+'Terremoto':['#e8c77c','hurricane','cherry']
+};
+function cocktailIllustration(cfg){
+ const [liquid,kind,garnish]=cfg;
+ const shapes={
+  rocks:'<path d="M55 75 L145 75 L135 190 Q100 205 65 190 Z"/>',
+  highball:'<path d="M67 55 L133 55 L126 205 Q100 214 74 205 Z"/>',
+  coupe:'<path d="M35 72 Q100 155 165 72 Q160 120 105 133 L105 190 L130 195 L130 204 L70 204 L70 195 L95 190 L95 133 Q40 120 35 72 Z"/>',
+  hurricane:'<path d="M67 55 Q62 93 78 122 Q91 143 79 190 Q100 205 121 190 Q109 143 122 122 Q138 93 133 55 Z"/>',
+  wine:'<path d="M62 55 L138 55 Q136 115 105 130 L105 190 L128 195 L128 204 L72 204 L72 195 L95 190 L95 130 Q64 115 62 55 Z"/>',
+  beer:'<path d="M60 55 L140 55 L132 205 L68 205 Z"/>'
+ };
+ const bowl=shapes[kind]||shapes.rocks;
+ let garnishSvg='';
+ if(garnish==='mint') garnishSvg='<path d="M91 48 Q65 18 83 15 Q101 16 99 43 Q105 10 124 17 Q136 32 105 51" fill="#668b53" stroke="#426b3e" stroke-width="2"/>';
+ else if(garnish==='lime'||garnish==='citrus') garnishSvg='<circle cx="137" cy="53" r="17" fill="#9dbb63" stroke="#e8e3a5" stroke-width="5"/><path d="M137 38 L137 68 M122 53 L152 53" stroke="#e8e3a5" stroke-width="2"/>';
+ else if(garnish==='strawberry') garnishSvg='<path d="M119 42 Q132 22 145 39 Q151 57 132 68 Q113 59 119 42Z" fill="#d94b58"/><path d="M124 39 Q131 29 141 36" stroke="#64894b" stroke-width="5" fill="none"/>';
+ else if(garnish==='mango') garnishSvg='<path d="M119 47 Q128 24 151 37 Q154 59 129 67 Q113 61 119 47Z" fill="#e9a33a"/>';
+ else if(garnish==='passion') garnishSvg='<circle cx="139" cy="49" r="17" fill="#7c4c37"/><circle cx="139" cy="49" r="12" fill="#efc75b"/><g fill="#49352d"><circle cx="134" cy="45" r="1.8"/><circle cx="143" cy="52" r="1.8"/><circle cx="139" cy="43" r="1.8"/></g>';
+ else if(garnish==='berries') garnishSvg='<circle cx="127" cy="48" r="9" fill="#5d3d76"/><circle cx="144" cy="52" r="8" fill="#75436f"/><path d="M129 38 Q137 28 143 39" stroke="#63834d" stroke-width="4" fill="none"/>';
+ else if(garnish==='rosemary') garnishSvg='<path d="M130 66 Q140 42 137 18 M134 52 l-13 -9 M137 43 l13 -10 M138 33 l-11 -9" stroke="#65864e" stroke-width="3" fill="none"/>';
+ else if(garnish==='cherry') garnishSvg='<circle cx="136" cy="49" r="11" fill="#b7353e"/><path d="M136 39 Q132 24 144 20" stroke="#66824c" stroke-width="3" fill="none"/>';
+ else if(garnish==='clove') garnishSvg='<path d="M135 27 L135 62" stroke="#65412b" stroke-width="4"/><circle cx="135" cy="26" r="5" fill="#65412b"/>';
+ else if(garnish==='nutmeg') garnishSvg='<ellipse cx="137" cy="46" rx="13" ry="8" fill="#9a704b"/><path d="M126 44 l22 4 M128 48 l17 -7" stroke="#d5b68b" stroke-width="1.5"/>';
+ let ice=kind==='coupe'?'': '<g fill="#ffffff" fill-opacity=".36" stroke="#ffffff" stroke-opacity=".55" stroke-width="1.5"><path d="M76 93 l18 -5 9 15 -17 8Z"/><path d="M105 118 l17 -5 7 15 -18 7Z"/><path d="M82 150 l16 -5 8 14 -17 7Z"/></g>';
+ if(kind==='beer') ice='<g fill="#f6e9bb" fill-opacity=".65"><circle cx="82" cy="78" r="5"/><circle cx="112" cy="103" r="4"/><circle cx="94" cy="137" r="3"/></g>';
+ const svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 240"><defs><linearGradient id="bg" x2="0" y2="1"><stop stop-color="#30271f"/><stop offset="1" stop-color="#171411"/></linearGradient><linearGradient id="drink" x2="0" y2="1"><stop stop-color="'+liquid+'" stop-opacity=".72"/><stop offset="1" stop-color="'+liquid+'"/></linearGradient></defs><rect width="200" height="240" rx="18" fill="url(#bg)"/><circle cx="35" cy="35" r="25" fill="#d6a45b" opacity=".09"/><circle cx="170" cy="170" r="38" fill="#d6a45b" opacity=".06"/><ellipse cx="100" cy="215" rx="58" ry="8" fill="#090807" opacity=".55"/><g fill="url(#drink)" stroke="#f3e7d6" stroke-opacity=".78" stroke-width="3">'+bowl+'</g>'+ice+garnishSvg+'<path d="M76 82 Q72 132 82 183" stroke="#fff" stroke-opacity=".28" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M52 214 H148" stroke="#d5a65b" stroke-opacity=".45" stroke-width="1.5"/></svg>';
+ return 'data:image/svg+xml;base64,'+btoa(svg);
+}
+R.filter(r=>luckiaArt[r.es]).forEach(r=>{r.photo=cocktailIllustration(luckiaArt[r.es]);});
+
 draw();
 </script><script>
 if ('serviceWorker' in navigator) {
