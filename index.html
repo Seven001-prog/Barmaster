@@ -718,6 +718,16 @@ R.filter(r=>r.es==='Primavera').forEach(r=>{
   r.steps=['Agrega el pisco, el jugo/pulpa de piña y el jugo/pulpa de naranja a la coctelera con hielo.','Agita durante 10–15 segundos y sirve en un tumbler alto con hielo fresco.','Completa con agua mineral al gusto.','Agrega la granadina al final, con el trago ya servido, vertiéndola despacio para conservar el efecto de color.'];
 });
 
+
+/* Ajuste exclusivo del orden de ingredientes: Caipirinha de frutilla.
+   La secuencia de la ficha es lima con jarabe, frutillas y cachaça. */
+R.filter(r=>r.es==='Caipirinha de frutilla').forEach(r=>{
+  const order=['lima_f','jarabe','fresa','cachaca'];
+  const rank=new Map(order.map((key,i)=>[key,i]));
+  r.ing=r.ing.map((item,i)=>({item,i,rank:rank.has(item[0])?rank.get(item[0]):order.length+i}))
+    .sort((a,b)=>a.rank-b.rank||a.i-b.i).map(x=>x.item);
+});
+
 draw();
 </script><script>
 if ('serviceWorker' in navigator) {
