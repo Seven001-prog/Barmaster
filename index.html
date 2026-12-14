@@ -524,6 +524,16 @@ const finalVariantPhotoURLs={
 };
 R.filter(r=>finalVariantPhotoURLs[r.es]).forEach(r=>{r.photo=finalVariantPhotoURLs[r.es];});
 
+
+
+/* Últimas cuatro fotos: Primavera, Illegal, Teary Acceptance y Aperol Spritz de barra. */
+const finalCompletionPhotoURLs={
+'Primavera':'https://www.comidastipicaschilenas.com/wp-content/uploads/2022/08/Receta-de-pirimavera-coctel.jpg',
+'Illegal':'https://assets-jpcust.jwpsrv.com/thumbnails/B21tK2YF-720.jpg',
+'Teary Acceptance':'https://intoxicologist.net/wp-content/uploads/2016/03/Teary-Acceptance-800.jpg',
+'Aperol Spritz (de barra, con Sprite)':'https://frpyol0mhkke.compat.objectstorage.eu-frankfurt-1.oraclecloud.com/blogcms-assets/thumbnail/bOTNtrQ0sRtgU20engOW6qpdZvwgoR/6824c64ab147e3bc9507833acbb5d7a1.webp'
+};
+R.filter(r=>finalCompletionPhotoURLs[r.es]).forEach(r=>{r.photo=finalCompletionPhotoURLs[r.es];});
 draw();
 </script><script>
 if ('serviceWorker' in navigator) {
