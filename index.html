@@ -588,6 +588,87 @@ R.filter(r=>r.es==='Primavera').forEach(r=>{
   ];
 });
 
+
+/* Segunda pasada: secuencias específicas para recetas directas, por capas y con terminación aparte.
+   Las recetas agitadas/removidas como conjunto conservan su orden editorial, ya que se incorporan juntas. */
+const serviceOrderByName={
+  'Aperol con espumante':['prosecco','aperol','soda'],
+  'Aperol Spritz (de barra, con Sprite)':['aperol','prosecco','sprite'],
+  'Negroni':['gin','campari','vermut_r'],
+  'Americano':['campari','vermut_r','soda'],
+  'Fernandito':['fernet','cola'],
+  'Cuba Libre':['ron_b','lima','cola'],
+  'Ruso negro':['vodka','licor_cafe'],
+  'Ruso blanco':['vodka','licor_cafe','crema'],
+  'Bellini':['durazno','prosecco'],
+  'Mimosa':['naranja','prosecco'],
+  'Dark ’N’ Stormy':['ginger_beer','ron_o'],
+  'French Connection':['cognac','amaretto'],
+  'Garibaldi':['campari','naranja'],
+  'Horse’s Neck':['cognac','ginger_ale','angostura'],
+  'Paloma':['tequila','lima','toronja_soda'],
+  'Kir':['cassis','vino_blanco'],
+  'Tequila Sunrise':['tequila','naranja','angostura'],
+  'Old Cuban':['ron_o','lima','jarabe','menta','angostura','prosecco'],
+  'B-52':['licor_cafe','baileys','gmarnier'],
+  'White Russian':['vodka','licor_cafe','crema'],
+  'Caipirinha':['lima','azucar','cachaca'],
+  'Caipirinha de frutilla':['lima_f','fresa','jarabe','cachaca'],
+  'Caipiríssima':['limon_f','azucar','ron_b'],
+  'Caipiroska':['limon_f','azucar','vodka'],
+  'Caipirita':['limon_f','azucar','tequila'],
+  'Mojito':['menta','azucar','lima','ron_b','soda'],
+  'Mojito de frutilla':['menta','fresa','fresa_pure','lima','ron_b','soda'],
+  'Mojito de frutilla (de barra, con pulpa)':['menta','fresa_pure','limon','jarabe','ron_b'],
+  'Mojito de mango':['menta','mango_tr','lima','jarabe','ron_b','soda'],
+  'Mojito de mango (de barra, con pulpa)':['menta','mango_pure','limon','jarabe','ron_b'],
+  'Mojito de maracuyá':['menta','lima','maracuya_j','jarabe','ron_b','soda'],
+  'Mojito de maracuyá (de barra, con pulpa)':['menta','maracuya_j','limon','jarabe','ron_b'],
+  'Mojito Beer':['menta','limon','jarabe','cerveza_lager'],
+  'Mojito Bubble':['menta','limon','jarabe','prosecco'],
+  'Mojito Honey':['menta','limon','jarabe','whisky_miel','soda'],
+  'Mojito Jägermeister':['menta','limon','jarabe','jager','soda'],
+  'Michelada':['sal_bar','chile_polvo','lima','salsa_worcestershire','salsa_picante','cerveza_lager'],
+  'Ramazzotti Spritz':['ramazzotti','prosecco','sprite'],
+  'Ramazzotti Limoncello Spritz':['ramazzotti_limoncello','prosecco','soda'],
+  'Ramazzotti Violetto Spritz':['ramazzotti_violetto','prosecco','manzana_verde'],
+  'Ramazzotti Violetto Tonic':['ramazzotti_violetto','tonica','arandano_j','romero'],
+  'Shirley Temple':['ginger_ale','angostura'],
+  'Gin Tonic Larios':['gin','tonica'],
+  'Chilcano (Chilcanito)':['pisco','limon','jarabe','ginger_ale','angostura'],
+  'Clavo Oxidado (versión Mystic)':['scotch','drambuie','maraschino','clavo_olor'],
+  'Island Breeze (de Malibu)':['malibu','arandano_j','toronja'],
+  'Negroni Portugués':['ramazzotti','oporto','gin'],
+  'Terremoto':['pipeño','granadina','helado_pina'],
+  'Primavera':['pisco_ach','primavera_pina','primavera_naranja','agua_mineral','granadina']
+};
+R.forEach(r=>{
+  const order=serviceOrderByName[r.es];
+  if(!order||!Array.isArray(r.ing)) return;
+  const rank=new Map(order.map((key,i)=>[key,i]));
+  r.ing=r.ing.map((item,i)=>({item,i,rank:rank.has(item[0])?rank.get(item[0]):order.length+i}))
+    .sort((a,b)=>a.rank-b.rank||a.i-b.i).map(x=>x.item);
+});
+/* Corrección de secuencias de servicio para que coincidan con el orden de los ingredientes. */
+R.filter(r=>r.es==='Bellini').forEach(r=>{
+  r.steps=['Vierte el puré de durazno blanco en la flauta fría.','Agrega el prosecco muy frío lentamente y remueve con suavidad.'];
+});
+R.filter(r=>r.es==='Mimosa').forEach(r=>{
+  r.steps=['Vierte el jugo de naranja en la flauta fría.','Agrega el espumante lentamente para conservar las burbujas.'];
+});
+R.filter(r=>r.es==='Dark ’N’ Stormy').forEach(r=>{
+  r.steps=['Llena el vaso con hielo y vierte el ginger beer frío.','Agrega lentamente el ron oscuro por encima para que quede flotando en la superficie.'];
+});
+R.filter(r=>r.es==='B-52').forEach(r=>{
+  r.steps=['Vierte el licor de café en el vaso de shot.','Con el dorso de una cuchara, vierte el Baileys lentamente para formar la segunda capa.','Repite con el Grand Marnier para formar la capa superior.'];
+});
+R.filter(r=>r.es==='Old Cuban').forEach(r=>{
+  r.steps=['Agrega el ron, el jugo de lima, el jarabe, la menta y los bitters a la coctelera con hielo.','Agita y cuela en una copa fría.','Completa con prosecco y remueve suavemente una sola vez.'];
+});
+R.filter(r=>r.es==='Primavera').forEach(r=>{
+  r.steps=['Agrega el pisco, el jugo/pulpa de piña y el jugo/pulpa de naranja a la coctelera con hielo.','Agita durante 10–15 segundos y sirve en un tumbler alto con hielo fresco.','Completa con agua mineral al gusto.','Agrega la granadina al final, con el trago ya servido, vertiéndola despacio para conservar el efecto de color.'];
+});
+
 draw();
 </script><script>
 if ('serviceWorker' in navigator) {
