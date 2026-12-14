@@ -537,6 +537,57 @@ const finalCompletionPhotoURLs={
 'Aperol Spritz (de barra, con Sprite)':'https://cdn.barkeeper-app.com/images/a2ec2d98-45d1-4091-b888-3de7edcf807a.jpg'
 };
 R.filter(r=>finalCompletionPhotoURLs[r.es]).forEach(r=>{r.photo=finalCompletionPhotoURLs[r.es];});
+
+/* Orden de incorporación: la lista de ingredientes sigue la secuencia de preparación. */
+const ingredientOrderByName={
+  'Mojito':['menta','azucar','lima','ron_b','soda'],
+  'Old Fashioned':['azucar','angostura','bourbon'],
+  'Bellini':['durazno','prosecco'],
+  'Mimosa':['naranja','prosecco'],
+  'Cuba Libre':['ron_b','lima','cola'],
+  'Dark ’N’ Stormy':['ginger_beer','ron_o'],
+  'Mint Julep':['menta','azucar','jarabe','bourbon'],
+  'Sazerac':['absenta','azucar','peychaud','cognac'],
+  'Moscow Mule':['vodka','lima','ginger_beer'],
+  'Café irlandés':['cafe','irish','azucar','crema'],
+  'New York Sour':['bourbon','jarabe','limon','huevo','vino_tinto'],
+  'Caipiríssima':['limon_f','azucar','ron_b'],
+  'Caipiroska':['limon_f','azucar','vodka'],
+  'Caipirita':['limon_f','azucar','tequila'],
+  'Mojito de frutilla':['menta','lima','fresa','fresa_pure','ron_b','soda'],
+  'Mojito de frutilla (de barra, con pulpa)':['menta','fresa_pure','limon','jarabe','ron_b'],
+  'Mojito de mango (de barra, con pulpa)':['menta','mango_pure','limon','jarabe','ron_b'],
+  'Mojito de maracuyá':['menta','lima','jarabe','maracuya_j','ron_b','soda'],
+  'Mojito de maracuyá (de barra, con pulpa)':['menta','maracuya_j','limon','jarabe','ron_b'],
+  'Margarita de maracuyá':['maracuya_j','tequila','cointreau'],
+  'Michelada':['sal_bar','chile_polvo','lima','salsa_worcestershire','salsa_picante','cerveza_lager'],
+  'Mojito Beer':['menta','limon','jarabe','cerveza_lager'],
+  'Mojito Bubble':['menta','limon','jarabe','prosecco'],
+  'Mojito Honey':['menta','limon','jarabe','whisky_miel','soda'],
+  'Mojito Jägermeister':['menta','limon','jarabe','jager','soda'],
+  'Penicillin':['jengibre_f','scotch','limon','miel','scotch_single'],
+  'Primavera':['pisco_ach','primavera_naranja','primavera_pina','agua_mineral','granadina']
+};
+R.forEach(r=>{
+  const order=ingredientOrderByName[r.es];
+  if(!order||!Array.isArray(r.ing)) return;
+  const rank=new Map(order.map((key,i)=>[key,i]));
+  r.ing=r.ing.map((item,i)=>({item,i,rank:rank.has(item[0])?rank.get(item[0]):order.length+i}))
+    .sort((a,b)=>a.rank-b.rank||a.i-b.i).map(x=>x.item);
+});
+/* Ajustes de pasos para que coincidan con el orden de servicio. */
+R.filter(r=>r.es==='Moscow Mule').forEach(r=>{
+  r.steps=['Agrega el vodka y el jugo de lima a la taza o vaso con hielo.','Completa con ginger beer fría y remueve suavemente.'];
+});
+R.filter(r=>r.es==='Primavera').forEach(r=>{
+  r.steps=[
+    'Agrega el pisco, el jugo/pulpa de naranja y el jugo/pulpa de piña a la coctelera con hielo.',
+    'Agita durante 10–15 segundos y sirve en un tumbler alto con hielo fresco.',
+    'Completa con agua mineral al gusto.',
+    'Agrega la granadina al final, con el trago ya servido, vertiéndola despacio para conservar el efecto de color.'
+  ];
+});
+
 draw();
 </script><script>
 if ('serviceWorker' in navigator) {
