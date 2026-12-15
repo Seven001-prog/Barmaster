@@ -38,7 +38,7 @@ const R=[
 {es:'Martini seco',en:'Dry Martini',aka:['Martini'],cat:'Clásico',glass:'Copa cocktail',ice:'Sin hielo (colado)',tech:'Stir',ing:[['gin',60],['vermut_s',10]],steps:['Remueve con hielo en vaso mezclador.','Cuela a la copa fría.'],garnish:'Aceituna o piel de limón',v:'Vodka Martini'},
 {es:'Primavera',en:'Primavera',cat:'Tropical',glass:'Tumbler alto',ice:'Cubos',tech:'Shake',ing:[['primavera_pina',60],['pisco_ach',30],['primavera_naranja',60],['granadina',15],['agua_mineral',0,'completar']],steps:['Llena la coctelera con hielo.','Agrega el jugo/pulpa de piña, pisco, jugo/pulpa de naranja y granadina.','Agita enérgicamente durante 10–15 segundos.','Llena el tumbler alto con hielo fresco y cuela la mezcla en el vaso.','Completa con agua mineral al gusto.'],garnish:'Rodaja de naranja o piña (opcional)',v:''},
 {es:'Piña colada',en:'Piña Colada',cat:'Tropical',glass:'Hurricane',ice:'Picado',tech:'Blend',ing:[['ron_b',50],['coco',30],['pina',50]],steps:['Licúa todo con hielo picado hasta que quede cremoso.','Sirve en la copa.'],garnish:'Trozo de piña',v:'Virgin Colada (sin ron)'},
-{es:'Caipirinha',en:'Caipirinha',cat:'Tropical',glass:'Rocks (Double Old Fashioned)',ice:'Picado',tech:'Muddle + Build',ing:[['cachaca',60],['azucar',4,'cdtas'],['lima',0,'1 lima en gajos pequeños']],steps:['Corta la lima en gajos pequeños y colócala en un vaso rocks junto con el azúcar.','Macera suavemente para liberar el jugo sin triturar en exceso la cáscara.','Llena el vaso con hielo picado.','Agrega la cachaça y remueve suavemente para integrar.'],garnish:'Ninguna (receta IBA)',v:'Caipiroska (vodka) o Caipiríssima (ron)',cl:'iba',src:'International Bartenders Association (IBA), Caipirinha, Contemporary Classics',url:'https://iba-world.com/cocktails/caipirinha/'},
+{es:'Caipirinha',en:'Caipirinha',cat:'Tropical',glass:'Rocks (Double Old Fashioned)',ice:'Picado',tech:'Muddle + Build',ing:[['lima',0,'1 lima en gajos pequeños'],['azucar',4,'cdtas'],['cachaca',60]],steps:['Corta la lima en gajos pequeños y colócala en un vaso rocks junto con el azúcar.','Macera suavemente para liberar el jugo sin triturar en exceso la cáscara.','Llena el vaso con hielo picado.','Agrega la cachaça y remueve suavemente para integrar.'],garnish:'Ninguna (receta IBA)',v:'Caipiroska (vodka) o Caipiríssima (ron)',cl:'iba',src:'International Bartenders Association (IBA), Caipirinha, Contemporary Classics',url:'https://iba-world.com/cocktails/caipirinha/'},
 {es:'Tom Collins',en:'Tom Collins',cat:'Highball',glass:'Collins',ice:'Cubos',tech:'Shake + Build',ing:[['gin',50],['limon',25],['jarabe',20],['soda',60]],steps:['Agita gin, limón y jarabe con hielo.','Cuela al vaso con hielo y completa con soda.'],garnish:'Rodaja de limón y cereza',v:'John Collins (con bourbon)'},
 {es:'Espresso Martini',en:'Espresso Martini',cat:'Moderno',glass:'Copa cocktail',ice:'Sin hielo (colado)',tech:'Shake',ing:[['vodka',50],['licor_cafe',10],['cafe',30]],steps:['Agita muy fuerte con hielo para formar espuma.','Cuela a la copa fría.'],garnish:'3 granos de café',v:'Con jarabe simple (≈ 10 ml) si se desea más dulce'},
 {es:'Americano',en:'Americano',cat:'Aperitivo',glass:'Highball',ice:'Cubos',tech:'Build',ing:[['campari',30],['vermut_r',30],['soda',0,'completar']],steps:['Agrega Campari y vermut al vaso con hielo.','Completa con soda.'],garnish:'Rodaja de naranja',v:''},
@@ -736,12 +736,12 @@ let caipirinhaTradicional = R.find(r => norm(r.es) === 'caipirinha');
 if (!caipirinhaTradicional) {
   caipirinhaTradicional = {
     id: R.length, es:'Caipirinha', en:'Caipirinha', cat:'Tropical',
-    glass:'Rocks', ice:'Picado', tech:'Muddle + Build',
-    ing:[['cachaca',50],['azucar',2,'cdtas'],['lima',0,'½ lima en trozos']],
-    steps:['Corta la lima en trozos y macérala con el azúcar directamente en el vaso.','Agrega hielo picado y la cachaça; remueve suavemente.'],
+    glass:'Rocks (Double Old Fashioned)', ice:'Picado', tech:'Muddle + Build',
+    ing:[['lima',0,'1 lima en gajos pequeños'],['azucar',4,'cdtas'],['cachaca',60]],
+    steps:['Corta la lima en gajos pequeños y colócala en un vaso rocks junto con el azúcar.','Macera suavemente para liberar el jugo sin triturar en exceso la cáscara.','Llena el vaso con hielo picado.','Agrega la cachaça y remueve suavemente para integrar.'],
     garnish:'Ninguna', v:'', fam:'caipirinha', variant:'Tradicional',
-    cl:'iba', src:'International Bartenders Association (IBA), Caipirinha',
-    url:'https://iba-world.com/cocktails/caipirinha/'
+    cl:'iba', src:'International Bartenders Association (IBA), Caipirinha, Contemporary Classics',
+    url:'https://iba-world.com/iba-cocktail/caipirinha/'
   };
   R.push(caipirinhaTradicional);
 }
