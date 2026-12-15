@@ -730,6 +730,24 @@ R.filter(r=>r.es==='Caipirinha de frutilla').forEach(r=>{
     .sort((a,b)=>a.rank-b.rank||a.i-b.i).map(x=>x.item);
 });
 
+
+/* Asegura que la receta clásica siempre forme parte de la familia Caipirinha. */
+let caipirinhaTradicional = R.find(r => norm(r.es) === 'caipirinha');
+if (!caipirinhaTradicional) {
+  caipirinhaTradicional = {
+    id: R.length, es:'Caipirinha', en:'Caipirinha', cat:'Tropical',
+    glass:'Rocks', ice:'Picado', tech:'Muddle + Build',
+    ing:[['cachaca',50],['azucar',2,'cdtas'],['lima',0,'½ lima en trozos']],
+    steps:['Corta la lima en trozos y macérala con el azúcar directamente en el vaso.','Agrega hielo picado y la cachaça; remueve suavemente.'],
+    garnish:'Ninguna', v:'', fam:'caipirinha', variant:'Tradicional',
+    cl:'iba', src:'International Bartenders Association (IBA), Caipirinha',
+    url:'https://iba-world.com/cocktails/caipirinha/'
+  };
+  R.push(caipirinhaTradicional);
+}
+Object.assign(caipirinhaTradicional,{fam:'caipirinha',variant:'Tradicional'});
+caipirinhaTradicional.photo='https://cdn.diffordsguide.com/cocktail/Ovlk4A/mix/0/512x.webp?v=1737701574';
+
 draw();
 </script><script>
 if ('serviceWorker' in navigator) {
