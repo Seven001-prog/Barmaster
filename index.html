@@ -748,6 +748,49 @@ if (!caipirinhaTradicional) {
 Object.assign(caipirinhaTradicional,{fam:'caipirinha',variant:'Tradicional'});
 caipirinhaTradicional.photo='https://cdn.diffordsguide.com/cocktail/Ovlk4A/mix/0/512x.webp?v=1737701574';
 
+
+/* Carta Restaurante Acrópolis: enlaza sus nombres con fichas existentes y añade solo lo que faltaba. */
+const acropolisMenuAliases2026 = {
+  'Daiquiri de mango':['Daiquiri Frutal','Daiquiri Frutal de mango'],
+  'Daiquiri de maracuyá':['Daiquiri Frutal','Daiquiri Frutal de maracuyá'],
+  'Daiquiri de frutilla':['Daiquiri Frutal','Daiquiri Frutal de frutilla'],
+  'Mojito de frutilla':['Mojito Frutal','Mojito Frutal de frutilla'],
+  'Mojito de mango':['Mojito Frutal','Mojito Frutal de mango'],
+  'Mojito de maracuyá':['Mojito Frutal','Mojito Frutal de maracuyá'],
+  'Mojito Beer':['Mojito Cerveza Nacional','Mojito Cerveza Importada'],
+  'Mojito Bubble':['Mojito Espumante'],
+  'Maracuyá Sour (con coctelera)':['Pisco Sour de maracuyá','Pisco Sour sabor maracuyá'],
+  'Martini seco':['Martini Dry']
+};
+Object.entries(acropolisMenuAliases2026).forEach(([name,aliases])=>{
+  const recipe=R.find(r=>norm(r.es)===norm(name));
+  if(recipe) recipe.aka=[...new Set([...(recipe.aka||[]),...aliases])];
+});
+if(!R.some(r=>norm(r.es)==='chelada')){
+  R.push({
+    id:R.length,
+    es:'Chelada',
+    en:'Chelada (beer, lemon & salt)',
+    aka:['Chelada clásica'],
+    cat:'Cerveza',
+    glass:'Vaso cervecero',
+    ice:'Sin hielo (cerveza bien fría)',
+    tech:'Build',
+    ing:[['sal_bar',0,'para escarchar'],['limon',15],['cerveza_lager',330]],
+    steps:[
+      'Humedece el borde del vaso con un gajo de limón y escárchalo con sal.',
+      'Agrega el jugo de limón al vaso.',
+      'Vierte la cerveza rubia muy fría lentamente, procurando no mojar la sal del borde.',
+      'Sirve de inmediato; no necesita hielo si la cerveza está bien fría.'
+    ],
+    garnish:'Gajo de limón (opcional)',
+    nota:'La carta de Restaurante Acrópolis indica limón y copa escarchada con sal, pero no publica cantidades. Las medidas de 15 ml de limón y 330 ml de cerveza son orientativas. La preparación tradicional se sirve sin hielo.',
+    src:'Adaptación de la carta Restaurante Acrópolis y receta de referencia de Craft Beering.',
+    cl:'adapt',
+    url:'https://www.craftbeering.com/chelada-beer-authentic-recipe/'
+  });
+}
+
 draw();
 </script><script>
 if ('serviceWorker' in navigator) {
