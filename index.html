@@ -760,7 +760,9 @@ const acropolisMenuAliases2026 = {
   'Mojito Beer':['Mojito Cerveza Nacional','Mojito Cerveza Importada'],
   'Mojito Bubble':['Mojito Espumante'],
   'Maracuyá Sour (con coctelera)':['Pisco Sour de maracuyá','Pisco Sour sabor maracuyá'],
-  'Martini seco':['Martini Dry']
+  'Martini seco':['Martini Dry'],
+  'Whiskey Sour':['Whisky Sour'],
+  'Old Fashioned':['Old Fashioned Jack N°7','Old Fashioned Jack No.7']
 };
 Object.entries(acropolisMenuAliases2026).forEach(([name,aliases])=>{
   const recipe=R.find(r=>norm(r.es)===norm(name));
