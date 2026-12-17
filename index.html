@@ -19,6 +19,15 @@ small,.mut{color:var(--mut)}.tag{display:inline-block;font-size:12px;border:1px 
 .ing{padding:9px 0;border-bottom:1px solid var(--line)}nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:#120f0c;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
 nav button{flex:1;background:none;border:0;color:var(--mut);padding:12px 2px;font:12px system-ui;min-height:56px}nav button.on{color:var(--gold);background:none}nav b{display:block;font-size:20px}
 .ok{color:#8fd694}.no{color:#e58a7a}ol{padding-left:20px}li{margin:6px 0}
+
+.spirit-card{border-color:var(--line)}
+.spirit-row{padding:9px 0;border-bottom:1px solid var(--line)}
+.spirit-row:last-of-type{border-bottom:0}
+.spirit-pair{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:6px}
+.spirit-pair>div{min-width:0;background:#211b14;border-radius:9px;padding:7px}
+.spirit-pair small{display:block;color:var(--gold);font-size:11px;margin-bottom:3px}
+.spirit-pair span{display:block;font-size:12px;line-height:1.35}
+@media(max-width:380px){.spirit-pair{grid-template-columns:1fr}}
 </style></head><body><div class="w" id="app"></div>
 <nav id="nav"></nav>
 <script>
@@ -100,7 +109,7 @@ function home(){const h=S.hist.slice(0,5).map(G).filter(Boolean);return `<h1>BAR
 const $=s=>document.querySelector(s);
 const variantBtns=(g,cur)=>{const variants=[...new Set(g.map(x=>x.variant||'Tradicional'))];if(variants.length<2)return'';return '<h2>Sabor</h2><div class="chips">'+variants.map(v=>{const mem=g.filter(x=>(x.variant||'Tradicional')==v),rep=mem.find(x=>x.method=='Con coctelera')||mem[0];return `<button class="chip ${((cur.variant||'Tradicional')==v)?'on':''}" onclick="openR(${rep.id})">${v}</button>`}).join('')+'</div>'};
 const methodBtns=(g,cur)=>{const mem=g.filter(x=>(x.variant||'Tradicional')==(cur.variant||'Tradicional'));if(mem.length<2)return'';return '<h2>Método de preparación</h2><div class="chips">'+mem.map(x=>`<button class="chip ${x.id==cur.id?'on':''}" onclick="openR(${x.id})">${x.method||'Tradicional'}</button>`).join('')+'</div>'};
-function detail(){try{const r=G(S.sel),f=S.fav.includes(r.id),g=famGroups()[famKey(r)];return `<button class="btn" onclick="S.sel=null;draw()">← Volver</button><h1 style="margin-top:14px">${r.es}</h1>${r.en!=r.es?'<div class="mut">English name: '+r.en+'</div>':''}${r.aka?'<div class="mut">Otros nombres: '+r.aka.join(', ')+'</div>':''}${r.photo?'<img src="'+r.photo+'" style="width:100%;border-radius:12px;margin-top:12px">':'<div class="ph" style="margin-top:12px">Sin fotografía disponible (aún no hay imágenes verificadas)</div>'}${variantBtns(g,r)}${methodBtns(g,r)}<button class="btn ${f?'on':''}" onclick="fav(${r.id})">${f?'★ En favoritos':'☆ Guardar favorito'}</button>${r.mine?' <button class="btn" onclick="edit('+r.id+')">✎ Editar</button> <button class="btn" onclick="del('+r.id+')">'+(S.dc==r.id?'¿Confirmar?':'🗑 Eliminar')+'</button>':''}<div class="chips">${['oz','ml','cl'].map(u=>`<button class="chip ${S.unit==u?'on':''}" onclick="S.unit='${u}';save();draw()">${u}</button>`).join('')}<span class="chip" style="border:0">Porciones:</span><button class="chip" onclick="setN(-1)">−</button><span class="chip" style="border:0"><b>${S.n}</b></span><button class="chip" onclick="setN(1)">+</button></div><div class="card"><h2 style="margin-top:0">Ingredientes</h2>${r.ing.map(i=>`<div class="ing row"><span>${ING[i[0]][0]}${r.es==="Primavera"&&i[0]==="granadina"?' · Agregar al final, con el trago ya servido, para mantener el efecto de color.':''}</span><span style="text-align:right">${qty(i)}</span></div>`).join('')}${r.mine?'':'<p><small>Graduación aproximada: '+abvT(r)+'</small></p>'}</div><div class="card"><span class="tag">${r.cat}</span><span class="tag">${r.glass}</span><span class="tag">${r.ice}</span><span class="tag">${r.tech}</span><h2>Preparación</h2><ol>${r.steps.map(s=>'<li>'+s+'</li>').join('')}</ol><p><b>Decoración:</b> ${r.garnish}</p>${r.v?'<p><b>Variantes:</b> '+r.v+'</p>':''}${r.nota?'<p><small>Nota: '+r.nota+'</small></p>':''}<h2>Si no tienes coctelera</h2><div class=card><small>${noShaker(r)}</small></div>${altPrep(r)}${mixerAlt(r)}<p><span class="tag" style="${r.mine?'background:var(--gold);color:#1a1205':''}">${CL[r.cl]||r.st}</span><br><small>Fuente: ${r.src}${r.url?' · <a style="color:var(--gold)" href="'+r.url+'" target="_blank" rel="noopener">ver ficha oficial</a>':''}${r.creator?' · Creador: '+r.creator+' ('+r.platform+')':''}</small></p>${srcsH(r)}${altsH(r)}</div><h2>Mis notas</h2><textarea rows="3" oninput="S.notes[${r.id}]=this.value;save()">${esc(S.notes[r.id]||'')}</textarea>`}catch(e){console.error('BARMASTER detail error:',e);return `<button class="btn" onclick="S.sel=null;draw()">← Volver</button><h1>Error al abrir receta</h1><p class="no">${esc(e&&e.message||e)}</p><p class="mut">Este mensaje es de diagnóstico. Tus datos guardados no se han borrado.</p>`}}
+function detail(){try{const r=G(S.sel),f=S.fav.includes(r.id),g=famGroups()[famKey(r)];return `<button class="btn" onclick="S.sel=null;draw()">← Volver</button><h1 style="margin-top:14px">${r.es}</h1>${r.en!=r.es?'<div class="mut">English name: '+r.en+'</div>':''}${r.aka?'<div class="mut">Otros nombres: '+r.aka.join(', ')+'</div>':''}${r.photo?'<img src="'+r.photo+'" style="width:100%;border-radius:12px;margin-top:12px">':'<div class="ph" style="margin-top:12px">Sin fotografía disponible (aún no hay imágenes verificadas)</div>'}${variantBtns(g,r)}${methodBtns(g,r)}<button class="btn ${f?'on':''}" onclick="fav(${r.id})">${f?'★ En favoritos':'☆ Guardar favorito'}</button>${r.mine?' <button class="btn" onclick="edit('+r.id+')">✎ Editar</button> <button class="btn" onclick="del('+r.id+')">'+(S.dc==r.id?'¿Confirmar?':'🗑 Eliminar')+'</button>':''}<div class="chips">${['oz','ml','cl'].map(u=>`<button class="chip ${S.unit==u?'on':''}" onclick="S.unit='${u}';save();draw()">${u}</button>`).join('')}<span class="chip" style="border:0">Porciones:</span><button class="chip" onclick="setN(-1)">−</button><span class="chip" style="border:0"><b>${S.n}</b></span><button class="chip" onclick="setN(1)">+</button></div><div class="card"><h2 style="margin-top:0">Ingredientes</h2>${r.ing.map(i=>`<div class="ing row"><span>${ingredientSpiritName(r,i[0])}${r.es==="Primavera"&&i[0]==="granadina"?' · Agregar al final, con el trago ya servido, para mantener el efecto de color.':''}</span><span style="text-align:right">${qty(i)}</span></div>`).join('')}${r.mine?'':'<p><small>Graduación aproximada: '+abvT(r)+'</small></p>'}</div>${spiritGuide(r)}<div class="card"><span class="tag">${r.cat}</span><span class="tag">${r.glass}</span><span class="tag">${r.ice}</span><span class="tag">${r.tech}</span><h2>Preparación</h2><ol>${r.steps.map(s=>'<li>'+s+'</li>').join('')}</ol><p><b>Decoración:</b> ${r.garnish}</p>${r.v?'<p><b>Variantes:</b> '+r.v+'</p>':''}${r.nota?'<p><small>Nota: '+r.nota+'</small></p>':''}<h2>Si no tienes coctelera</h2><div class=card><small>${noShaker(r)}</small></div>${altPrep(r)}${mixerAlt(r)}<p><span class="tag" style="${r.mine?'background:var(--gold);color:#1a1205':''}">${CL[r.cl]||r.st}</span><br><small>Fuente: ${r.src}${r.url?' · <a style="color:var(--gold)" href="'+r.url+'" target="_blank" rel="noopener">ver ficha oficial</a>':''}${r.creator?' · Creador: '+r.creator+' ('+r.platform+')':''}</small></p>${srcsH(r)}${altsH(r)}</div><h2>Mis notas</h2><textarea rows="3" oninput="S.notes[${r.id}]=this.value;save()">${esc(S.notes[r.id]||'')}</textarea>`}catch(e){console.error('BARMASTER detail error:',e);return `<button class="btn" onclick="S.sel=null;draw()">← Volver</button><h1>Error al abrir receta</h1><p class="no">${esc(e&&e.message||e)}</p><p class="mut">Este mensaje es de diagnóstico. Tus datos guardados no se han borrado.</p>`}}
 function barOld(){const used=[...new Set(ALL().flatMap(r=>r.ing.map(i=>i[0])))],h=S.have;const res=ALL().map(r=>({r,m:[...new Set(r.ing.map(i=>i[0]))].filter(k=>!h.includes(k))})).filter(x=>x.m.length<=2&&h.length);const g=n=>res.filter(x=>x.m.length==n);const sec=(t,l)=>l.length?`<h2>${t}</h2>`+l.map(x=>card(x.r).replace('</div></div>','</div></div>').replace(/<\/div>$/,(x.m.length?'<div class="no" style="font-size:14px;margin-top:6px">Falta: '+x.m.map(k=>ING[k][0]).join(', ')+'</div>':'')+'</div>')).join(''):'';return `<h1>MI BAR</h1><p class="mut">Marca lo que tienes.</p><div class="chips" style="flex-wrap:wrap">${used.map(k=>`<button class="chip ${h.includes(k)?'on':''}" onclick="tog('${k}')">${ING[k][0]}</button>`).join('')}</div>${h.length?sec('Puedes preparar',g(0))+sec('Te falta 1 ingrediente',g(1))+sec('Te faltan 2',g(2)):''}`}
 function favs(){const l=S.fav.map(G).filter(Boolean);return '<h1>FAVORITOS</h1>'+(l.map(card).join('')||'<p class="mut">Aún no hay favoritos.</p>')}
 function tools(){const v=parseFloat((S.cv||'1').replace(',','.'))||0,u=S.cu||'oz',ml=u=='oz'?v*30:u=='cl'?v*10:v;return `<h1>HERRAMIENTAS</h1>${reportH()}<div class="card"><b>Conversor</b><div class="row" style="margin-top:8px"><input inputmode="decimal" value="${S.cv||'1'}" oninput="S.cv=this.value;draw(1)"><select onchange="S.cu=this.value;draw()">${['oz','ml','cl'].map(x=>`<option ${u==x?'selected':''}>${x}</option>`).join('')}</select></div><p>${num(ml/30)} oz = ${num(ml)} ml = ${num(ml/10)} cl</p><small>1 oz = 30 ml (equivalencia de bar)</small></div>${[['Técnicas',TECH],['Cristalería',GLASS],['Tipos de hielo',ICE]].map(([t,l])=>`<h2>${t}</h2>`+l.map(x=>`<div class="card"><b>${x[0]}</b><br><small>${x[1]}</small></div>`).join('')).join('')}`}
@@ -792,6 +801,178 @@ if(!R.some(r=>norm(r.es)==='chelada')){
     url:'https://www.craftbeering.com/chelada-beer-authentic-recipe/'
   });
 }
+
+
+/* Guía de estilos de alcohol: estilo recomendado y sustitución de perfil cercano.
+   Los perfiles se aplican por receta, sin alterar cantidades ni métodos. */
+Object.assign(ING,{
+  rye_whiskey:['Whisky rye (centeno)','Destilado',40,'Seco, especiado, cereal'],
+  mezcal:['Mezcal Espadín joven','Destilado',40,'Agave cocido, herbal y ahumado'],
+  ron_overproof:['Ron blanco jamaicano overproof','Destilado',63,'Caña, fruta intensa, alta graduación']
+});
+ING.bourbon[0]='Whisky bourbon';
+if(ING.ron_agr){
+  ING.ron_agr[0]='Ron añejo de melaza de Martinica';
+  ING.ron_agr[3]='Melaza, fruta madura y especias';
+}
+
+/* Ajustes de estilo del destilado en las recetas que lo requerían.
+   Se conservan medidas, ingredientes no alcohólicos, pasos y técnica. */
+const replaceSpirit=(recipeName,from,to)=>{
+  const recipe=R.find(x=>norm(x.es)===norm(recipeName));
+  if(!recipe||!Array.isArray(recipe.ing)) return;
+  recipe.ing=recipe.ing.map(item=>item[0]===from?[to,...item.slice(1)]:item);
+};
+replaceSpirit('Manhattan','bourbon','rye_whiskey');
+replaceSpirit('Vieux Carré','bourbon','rye_whiskey');
+replaceSpirit('Naked and Famous','tequila','mezcal');
+replaceSpirit('Illegal','tequila','mezcal');
+replaceSpirit('Illegal','ron_b','ron_overproof');
+replaceSpirit('Piña Colada (versión de barra, con coctelera)','ron_coco','ron_b');
+R.filter(x=>norm(x.es)===norm('Piña Colada (versión de barra, con coctelera)')).forEach(x=>{
+  x.v='Alternativa: ron blanco con sabor a coco, en la misma cantidad.';
+});
+
+const spiritProfiles={
+  tequila:{label:'Tequila blanco 100% agave azul',ideal:'Tequila blanco, sin añejamiento y certificado 100% agave azul.',alternative:'Tequila reposado 100% agave; aporta vainilla y madera, pero conserva el carácter de agave.'},
+  mezcal:{label:'Mezcal joven de Espadín',ideal:'Mezcal Espadín joven, sin añejamiento y con ahumado moderado.',alternative:'Tequila blanco 100% agave; es el destilado de agave más cercano, pero pierde el toque ahumado.'},
+  cointreau:{label:'Triple sec seco de naranja',ideal:'Triple sec seco estilo Cointreau, de naranja y cercano a 40% vol.',alternative:'Dry Curaçao; mantiene la naranja, con un perfil algo más seco y de cáscara.'},
+  ron_b:{label:'Ron blanco ligero',ideal:'Ron blanco seco y limpio, estilo cubano o puertorriqueño, sin especias ni saborizantes.',alternative:'Otro ron blanco ligero de melaza, filtrado y de perfil neutro.'},
+  ron_o:{label:'Ron oscuro añejado',ideal:'Ron oscuro de melaza, añejado y con notas de caramelo y especias; no ron especiado.',alternative:'Ron oscuro añejo jamaicano o Demerara, de cuerpo medio a alto.'},
+  ron_bs:{label:'Ron blackstrap',ideal:'Ron blackstrap oscuro, muy marcado por melaza y cuerpo intenso.',alternative:'Ron oscuro jamaicano añejo, de cuerpo alto; conserva intensidad aunque tiene menos melaza.'},
+  ron_jam:{label:'Ron ámbar jamaicano',ideal:'Ron jamaicano ámbar añejo, con melaza y fruta madura.',alternative:'Ron añejo de Barbados, de cuerpo medio y carácter de melaza.'},
+  ron_agr:{label:'Ron añejo de melaza de Martinica',ideal:'Ron de melaza de Martinica, idealmente añejo. Para el Mai Tai no debe confundirse con rhum agricole.',alternative:'Ron añejo de Barbados o Demerara, de cuerpo medio y notas de melaza.'},
+  ron_coco:{label:'Ron blanco con coco',ideal:'Ron blanco aromatizado con coco, solo cuando la receta busca expresamente ese sabor.',alternative:'Ron blanco ligero más un toque pequeño de jarabe de coco.'},
+  ron_overproof:{label:'Ron blanco jamaicano overproof',ideal:'Ron blanco jamaicano overproof de alta graduación, alrededor de 63% vol o superior.',alternative:'Otro ron blanco jamaicano overproof. Un ron blanco normal solo como último recurso: reduce mucho la intensidad.'},
+  bourbon:{label:'Whisky bourbon',ideal:'Bourbon straight estadounidense, con notas de vainilla, roble y caramelo.',alternative:'Whisky rye; es más seco y especiado, pero pertenece a la misma familia de whiskey americano.'},
+  rye_whiskey:{label:'Whisky rye (centeno)',ideal:'Rye whiskey estadounidense, seco y especiado, con predominio de centeno.',alternative:'Bourbon straight; más dulce y redondo, pero es el sustituto más cercano.'},
+  gin:{label:'Gin London Dry',ideal:'London Dry Gin seco, con enebro protagonista. Es el estilo versátil para la mayoría de los clásicos.',alternative:'Plymouth Gin; mantiene el enebro con un perfil algo más suave y terroso.'},
+  vodka:{label:'Vodka neutro',ideal:'Vodka sin sabor añadido, de trigo o mezcla de cereales, alrededor de 40% vol.',alternative:'Vodka neutro de papa u otro cereal; evita versiones saborizadas.'},
+  vodka_van:{label:'Vodka de vainilla',ideal:'Vodka aromatizado con vainilla, no un licor de vainilla muy dulce.',alternative:'Vodka neutro con un toque de jarabe de vainilla, ajustando el dulzor.'},
+  pisco:{label:'Pisco chileno de 40°',ideal:'Pisco chileno transparente o de guarda en acero, cercano a 40°, para un perfil limpio.',alternative:'Pisco chileno acholado de 40°; añade más expresión aromática y cuerpo.'},
+  pisco_ach:{label:'Pisco chileno acholado de 40°',ideal:'Pisco acholado chileno, equilibrado y aromático, cercano a 40°.',alternative:'Pisco chileno transparente de 40°; más delicado y limpio.'},
+  cachaca:{label:'Cachaça branca/prata',ideal:'Cachaça brasileña blanca o prata, sin añejamiento; es la indicada para Caipirinha.',alternative:'Ron blanco ligero. Es una sustitución de emergencia: el cóctel pasa a ser una Caipiríssima.'},
+  cognac:{label:'Cognac VS o VSOP',ideal:'Cognac de uva VS o VSOP, con madera moderada y sin crianza excesiva.',alternative:'Armagnac joven VS/VSOP; es otro brandy francés de uva, algo más rústico.'},
+  irish:{label:'Whisky irlandés blended',ideal:'Irish whiskey blended, suave, cereal y sin humo marcado.',alternative:'Otro whisky irlandés blended de perfil suave.'},
+  scotch:{label:'Whisky escocés blended',ideal:'Blended Scotch equilibrado, con humo suave o moderado según la receta.',alternative:'Blended malt Scotch; mantiene el carácter escocés y aporta algo más de malta.'},
+  scotch_single:{label:'Single malt de Islay ahumado',ideal:'Single malt de Islay con turba marcada, como el estilo de Lagavulin.',alternative:'Otro single malt de Islay turboso, como Laphroaig o Ardbeg.'},
+  whisky_miel:{label:'Whisky de miel',ideal:'Whiskey sabor miel, estilo Tennessee Honey.',alternative:'American Honey u otro whiskey de miel; también se puede aproximar con bourbon y un poco de miel.'},
+  campari:{label:'Campari clásico',ideal:'Campari rojo clásico, amargo e intenso, con naranja.',alternative:'Select Aperitivo; conserva un perfil rojo y amargo, pero es algo más suave.'},
+  aperol:{label:'Aperol',ideal:'Aperol original, naranja y dulce-amargo.',alternative:'Select Aperitivo; aporta más amargor y menos dulzor.'},
+  vermut_r:{label:'Vermut rosso dulce italiano',ideal:'Vermut rojo dulce de estilo italiano, herbal y amargo.',alternative:'Otro vermut rosso italiano, como Martini Rosso o Carpano Classico.'},
+  vermut_s:{label:'Vermut extra dry',ideal:'Vermut blanco extra dry, seco y herbal.',alternative:'Vermut seco francés, como Noilly Prat Dry.'},
+  prosecco:{label:'Prosecco DOC Brut o Extra Dry',ideal:'Prosecco DOC Brut o Extra Dry, fresco y seco; funciona especialmente bien en Spritz.',alternative:'Cava Brut; mantiene burbuja y sequedad, con un perfil diferente.'},
+  champagne:{label:'Champagne Brut',ideal:'Champagne Brut, seco y de burbuja fina.',alternative:'Cava Brut o Crémant Brut; son sustitutos espumantes secos cercanos.'},
+  cerveza_lager:{label:'Lager rubia',ideal:'Cerveza lager rubia, clara y refrescante, sin amargor excesivo.',alternative:'Pilsner rubia; conserva limpieza y carbonatación, con algo más de lúpulo.'},
+  pipeño:{label:'Pipeño blanco chileno',ideal:'Pipeño blanco chileno, joven, frutal y ligeramente dulce; es la base tradicional del Terremoto.',alternative:'Vino blanco joven, fresco y algo frutal. No es idéntico, pero es el reemplazo más cercano si no hay pipeño.'},
+  vino_tinto:{label:'Vino tinto seco',ideal:'Tinto seco de cuerpo medio, especialmente Shiraz/Syrah o Malbec.',alternative:'Cabernet Sauvignon seco, con estructura suficiente para el New York Sour.'},
+  vino_blanco:{label:'Vino blanco seco',ideal:'Blanco seco, ligero y fresco; para Kir, un estilo Aligoté es clásico.',alternative:'Sauvignon Blanc seco y joven, sin madera.'},
+  oporto:{label:'Oporto Tawny',ideal:'Tawny Port, idealmente de 10 años, con notas de fruta seca y nuez.',alternative:'Otro Tawny Port de edad parecida; conserva el perfil oxidativo y de frutos secos.'},
+  jerez_pc:{label:'Jerez Palo Cortado',ideal:'Palo Cortado seco, con frutos secos, avellana y estructura.',alternative:'Amontillado seco; es el estilo de Jerez más cercano.'},
+  lillet:{label:'Lillet Blanc',ideal:'Lillet Blanc, aperitivo vínico fresco, cítrico y ligeramente dulce.',alternative:'Cocchi Americano; comparte el perfil vínico, cítrico y amargo.'},
+  curacao:{label:'Curaçao de naranja',ideal:'Orange Curaçao seco o semiseco, no jarabe azul.',alternative:'Cointreau o triple sec seco; aporta naranja más limpia y directa.'},
+  gmarnier:{label:'Grand Marnier',ideal:'Grand Marnier, licor de naranja con base de cognac.',alternative:'Cointreau; comparte la naranja, aunque es más seco y menos vínico.'},
+  licor_cafe:{label:'Licor de café',ideal:'Kahlúa o licor de café de dulzor y cuerpo similares.',alternative:'Tia Maria; mantiene café y notas de vainilla.'},
+  amaretto:{label:'Amaretto de almendra',ideal:'Amaretto estilo Disaronno, dulce y con perfil de almendra.',alternative:'Luxardo Amaretto; conserva el perfil de almendra y mazapán.'},
+  baileys:{label:'Irish cream',ideal:'Baileys Original Irish Cream.',alternative:'Carolans Irish Cream u otro licor de crema irlandesa.'},
+  licor43:{label:'Licor 43',ideal:'Licor 43 Original, vainilla y notas cítricas.',alternative:'Galliano L’Autentico; es más herbal, pero conserva vainilla y especias.'},
+  frangelico:{label:'Licor de avellana',ideal:'Frangelico, licor italiano de avellana tostada.',alternative:'Nocello; licor de nuez y avellana de perfil cercano.'},
+  malibu:{label:'Licor de ron y coco',ideal:'Malibu Original, licor de ron con coco.',alternative:'Koko Kanu u otro licor de ron con coco.'},
+  rumchata:{label:'Licor cremoso de horchata',ideal:'RumChata, con ron, crema, canela y vainilla.',alternative:'Otro licor cremoso de horchata/canela; como aproximación, crema irlandesa con un toque de canela.'},
+  chartreuse:{label:'Chartreuse verde',ideal:'Chartreuse Verde, licor herbal intenso.',alternative:'Génépy de buena calidad; es más suave, pero también herbal y alpino.'},
+  chartreuse_y:{label:'Chartreuse amarillo',ideal:'Chartreuse Amarillo, herbal y más dulce que el verde.',alternative:'Strega; licor herbal dulce con miel y especias.'},
+  benedictine:{label:'Bénédictine D.O.M.',ideal:'Bénédictine, licor herbal con miel y especias.',alternative:'Strega; alternativa herbal y dulce, aunque no idéntica.'},
+  drambuie:{label:'Drambuie',ideal:'Drambuie, licor escocés a base de whisky, miel y hierbas.',alternative:'Glayva; licor escocés de whisky, miel y especias.'},
+  jager:{label:'Jägermeister Original',ideal:'Jägermeister Original, no Manifest ni versiones saborizadas.',alternative:'Becherovka; comparte hierbas y especias, aunque es más anisada.'},
+  frambuesa:{label:'Licor de frambuesa',ideal:'Crème de framboise o licor de frambuesa, no jarabe.',alternative:'Chambord; licor de frutos rojos con perfil próximo.'},
+  fruta_pasion:{label:'Licor de maracuyá',ideal:'Licor de fruta de la pasión, estilo Passoã.',alternative:'Otro licor de maracuyá dulce y tropical.'},
+  maraschino:{label:'Licor de marrasquino',ideal:'Maraschino Luxardo, transparente, seco y con nota de hueso de cereza.',alternative:'Maraska Maraschino; conserva el perfil de cereza y almendra.'},
+  cherry_h:{label:'Licor de cereza oscuro',ideal:'Cherry Heering, licor danés de cereza oscura.',alternative:'Bols Cherry Brandy u otro licor de cereza oscuro.'},
+  peach_schn:{label:'Peach schnapps',ideal:'Schnapps de durazno claro y dulce.',alternative:'Otro licor de durazno de dulzor similar.'},
+  cassis:{label:'Crème de Cassis',ideal:'Crème de Cassis de grosella negra.',alternative:'Otra crème de cassis francesa de buena fruta.'},
+  menta_v:{label:'Crème de Menthe verde',ideal:'Licor de menta verde, dulce y brillante.',alternative:'Crème de Menthe blanco; sabor cercano, pero cambia el color.'},
+  menta_b:{label:'Crème de Menthe blanco',ideal:'Licor transparente de menta, dulce y mentolado.',alternative:'Crème de Menthe verde; sabor cercano, pero colorea el cóctel.'},
+  cacao_b:{label:'Crème de Cacao blanco',ideal:'Licor blanco/transparente de cacao, sin crema añadida.',alternative:'Otro licor blanco de chocolate o cacao.'},
+  falernum:{label:'Falernum alcohólico',ideal:'Falernum liqueur con lima, jengibre, clavo y almendra; no jarabe sin alcohol.',alternative:'Velvet Falernum de John D. Taylor u otro falernum alcohólico.'},
+  absenta:{label:'Absenta verde',ideal:'Absenta verte, anisada y herbal; respeta la pequeña medida/enjuague de la receta.',alternative:'Pastis; aproximación anisada, aunque más dulce y menos intensa.'},
+  amaro_nonino:{label:'Amaro Nonino',ideal:'Amaro Nonino Quintessentia, herbal y cítrico.',alternative:'Amaro Montenegro; más dulce, pero con perfil herbal y cítrico.'},
+  ramazzotti:{label:'Amaro Ramazzotti clásico',ideal:'Ramazzotti Amaro clásico, no Rosato ni Violetto.',alternative:'Averna Amaro; comparte el perfil de amaro italiano oscuro.'},
+  ramazzotti_rosato:{label:'Ramazzotti Aperitivo Rosato',ideal:'Ramazzotti Rosato, floral y cítrico.',alternative:'Select Aperitivo; conserva el perfil aperitivo amargo, aunque menos floral.'},
+  ramazzotti_limoncello:{label:'Ramazzotti Limoncello',ideal:'Limoncello italiano, cítrico y dulce.',alternative:'Otro limoncello italiano de perfil fresco y dulce.'},
+  ramazzotti_violetto:{label:'Ramazzotti Aperitivo Violetto',ideal:'Ramazzotti Violetto, floral, con lavanda y flor de saúco.',alternative:'Licor de flor de saúco como St-Germain; floral, aunque menos violeta.'},
+  cynar:{label:'Cynar clásico',ideal:'Cynar, amaro vegetal de alcachofa.',alternative:'Amaro Montenegro; también herbal y amargo, con otro matiz.'},
+  fernet:{label:'Fernet-Branca',ideal:'Fernet-Branca, intenso, mentolado y herbal.',alternative:'Fernet Luxardo u otro Fernet de perfil intenso.'},
+  angostura:{label:'Angostura Aromatic Bitters',ideal:'Angostura Aromatic Bitters, especiado y concentrado.',alternative:'The Bitter Truth Aromatic Bitters u otro bitter aromático clásico.'},
+  peychaud:{label:'Peychaud’s Bitters',ideal:'Peychaud’s Bitters, anisado y especiado, especialmente en Sazerac y Vieux Carré.',alternative:'Creole bitters; aproximación aromática si no encuentras Peychaud’s.'},
+  cream_violette:{label:'Crème de Violette',ideal:'Crème de Violette, licor floral de violeta.',alternative:'Parfait Amour; también floral, pero más dulce y con cítricos.'},
+  mrosso:{label:'Vermut Martini Rosso',ideal:'Martini Rosso, vermut rojo dulce italiano.',alternative:'Carpano Classico u otro vermut rosso.'},
+  mbianco:{label:'Vermut Martini Bianco',ideal:'Martini Bianco, vermut blanco dulce y floral.',alternative:'Otro vermut bianco de perfil suave.'},
+  mdry:{label:'Martini Extra Dry',ideal:'Martini Extra Dry, vermut seco.',alternative:'Noilly Prat Dry u otro vermut extra dry.'}
+};
+
+/* Ajustes específicos por receta cuando el estilo se aparta del perfil general. */
+const spiritRecipeOverrides={
+  'Tom Collins':{gin:{label:'Gin Old Tom',ideal:'Old Tom Gin, ligeramente más dulce; es el estilo clásico de Tom Collins.',alternative:'London Dry Gin; más seco, pero funciona bien.'}},
+  'John Collins':{gin:{label:'Gin London Dry',ideal:'London Dry Gin seco, con enebro marcado.',alternative:'Old Tom Gin; más dulce y redondo.'}},
+  'Martinez':{gin:{label:'Gin Old Tom',ideal:'Old Tom Gin, con cuerpo y dulzor moderado.',alternative:'London Dry Gin; da un resultado más seco.'}},
+  'Manhattan':{rye_whiskey:{label:'Rye whiskey para Manhattan',ideal:'Whisky rye estadounidense, seco y especiado; es la base clásica de la receta.',alternative:'Bourbon straight; más dulce y redondo.'}},
+  'Vieux Carré':{rye_whiskey:{label:'Rye whiskey para Vieux Carré',ideal:'Whisky rye estadounidense, seco y especiado.',alternative:'Bourbon straight; más dulce, pero compatible.'}},
+  'Naked and Famous':{mezcal:{label:'Mezcal Espadín para Naked and Famous',ideal:'Mezcal Espadín joven; la receta IBA especifica mezcal, no tequila.',alternative:'Tequila blanco 100% agave; conserva el perfil de agave, pero no el ahumado.'}},
+  'Illegal':{
+    mezcal:{label:'Mezcal Espadín para Illegal',ideal:'Mezcal joven de Espadín, como indica la receta IBA.',alternative:'Otro mezcal joven; tequila blanco solo como último recurso.'},
+    ron_overproof:{label:'Ron blanco jamaicano overproof para Illegal',ideal:'Ron blanco jamaicano overproof de alta graduación, alrededor de 63% vol.',alternative:'Otro ron blanco jamaicano overproof. El ron blanco normal baja mucho la intensidad.'}
+  },
+  'Mai Tai':{
+    ron_jam:{label:'Ron ámbar jamaicano para Mai Tai',ideal:'Ron ámbar añejo de Jamaica, con notas de melaza y fruta.',alternative:'Ron añejo de Barbados, de cuerpo medio.'},
+    ron_agr:{label:'Ron de melaza de Martinica para Mai Tai',ideal:'Ron de melaza de Martinica, preferentemente añejo. No es rhum agricole.',alternative:'Ron añejo de Barbados o Demerara, de cuerpo medio.'}
+  },
+  'Dark ’N’ Stormy':{ron_o:{label:'Goslings Black Seal o ron negro',ideal:'Goslings Black Seal, el ron negro indicado para el Dark ’N’ Stormy original.',alternative:'Ron oscuro añejo de melaza, jamaicano o Demerara.'}},
+  'Old Cuban':{
+    ron_o:{label:'Ron añejo ligero para Old Cuban',ideal:'Ron añejo caribeño de perfil cubano, seco y de cuerpo medio.',alternative:'Ron dorado añejo de Barbados, sin saborizantes.'},
+    prosecco:{label:'Champagne o espumante Brut para Old Cuban',ideal:'Champagne Brut o espumante Brut seco.',alternative:'Cava Brut, de burbuja fina y perfil seco.'}
+  },
+  'Planters Punch':{ron_o:{label:'Ron añejo jamaicano para Planter’s Punch',ideal:'Ron añejo de Jamaica, con cuerpo, fruta y notas de melaza.',alternative:'Ron oscuro Demerara/Guyana, intenso y meloso.'}},
+  'Daiquiri':{ron_b:{label:'Ron blanco ligero para Daiquiri',ideal:'Ron blanco seco estilo cubano, limpio y sin especias.',alternative:'Ron blanco puertorriqueño ligero y filtrado.'}},
+  'Mojito':{ron_b:{label:'Ron blanco ligero para Mojito',ideal:'Ron blanco seco estilo cubano, fresco y sin madera marcada.',alternative:'Ron blanco puertorriqueño filtrado y suave.'}},
+  'Cuba Libre':{ron_b:{label:'Ron blanco para Cuba Libre',ideal:'Ron blanco cubano o puertorriqueño, ligero y limpio.',alternative:'Ron dorado ligero de 1–3 años, con algo más de vainilla.'}},
+  'Piña colada':{ron_b:{label:'Ron blanco para Piña Colada',ideal:'Ron blanco ligero, de cuerpo medio, estilo cubano o puertorriqueño.',alternative:'Ron dorado ligero sin especias; suma algo de vainilla y madera.'}},
+  'Piña Colada (versión de barra, con coctelera)':{ron_b:{label:'Ron blanco para Piña Colada de barra',ideal:'Ron blanco ligero, limpio y sin sabor añadido, para equilibrar crema de coco y piña.',alternative:'Ron blanco con sabor a coco, en la misma cantidad, si se quiere reforzar esa nota.'}},
+  'Pisco Sour':{pisco:{label:'Pisco chileno para Pisco Sour',ideal:'Pisco chileno transparente de 40° aprox., de perfil fresco y limpio.',alternative:'Pisco chileno acholado de 40°; suma complejidad aromática.'}},
+  'Maracuyá Sour':{pisco:{label:'Pisco acholado para Maracuyá Sour',ideal:'Pisco chileno acholado de 40°, con cuerpo para acompañar el maracuyá.',alternative:'Pisco chileno transparente de 40°, más limpio y delicado.'}},
+  'Maracuyá Sour (con coctelera)':{pisco:{label:'Pisco acholado para Maracuyá Sour',ideal:'Pisco chileno acholado de 40°, con cuerpo para acompañar el maracuyá.',alternative:'Pisco chileno transparente de 40°, más limpio y delicado.'}},
+  'Pisco Sour de mango':{pisco:{label:'Pisco acholado para Mango Sour',ideal:'Pisco chileno acholado de 40°, aromático y con cuerpo.',alternative:'Pisco chileno transparente de 40°, más neutro.'}},
+  'Pisco Sour de frutilla':{pisco:{label:'Pisco chileno transparente o acholado',ideal:'Pisco chileno fresco, de 40° y sin guarda marcada en madera.',alternative:'El otro estilo chileno: acholado por transparente o viceversa.'}},
+  'Pisco Sour de mango (licuado)':{pisco:{label:'Pisco acholado para Mango Sour',ideal:'Pisco chileno acholado de 40°, aromático y con cuerpo.',alternative:'Pisco chileno transparente de 40°, más neutro.'}},
+  'Chilcano (Chilcanito)':{pisco:{label:'Pisco para Chilcano',ideal:'Pisco chileno acholado de 40° o pisco peruano Quebranta, según el perfil deseado.',alternative:'Pisco chileno transparente de 40°, más delicado.'}},
+  'Primavera':{pisco_ach:{label:'Pisco acholado chileno para Primavera',ideal:'Pisco chileno acholado de 40°, aromático y frutal.',alternative:'Pisco chileno transparente de 40°, más sutil.'}},
+  'Margarita':{tequila:{label:'Tequila blanco para Margarita',ideal:'Tequila blanco 100% agave azul, sin añejamiento.',alternative:'Tequila reposado 100% agave; añade notas de madera y vainilla.'}},
+  'Grand Margarita':{tequila:{label:'Tequila blanco 100% agave',ideal:'Tequila blanco 100% agave, de perfil limpio.',alternative:'Tequila reposado 100% agave; más redondo y amaderado.'}},
+  'Paloma':{tequila:{label:'Tequila blanco para Paloma',ideal:'Tequila blanco 100% agave, fresco y vegetal.',alternative:'Tequila reposado 100% agave, algo más redondo.'}},
+  'Tequila Sunrise':{tequila:{label:'Tequila blanco para Tequila Sunrise',ideal:'Tequila blanco 100% agave, limpio y cítrico.',alternative:'Tequila reposado 100% agave.'}},
+  'Caipirita':{tequila:{label:'Tequila blanco para Caipirita',ideal:'Tequila blanco 100% agave, sin añejamiento.',alternative:'Tequila reposado 100% agave; aporta más madera.'}},
+  'Caipirinha':{cachaca:{label:'Cachaça branca/prata para Caipirinha',ideal:'Cachaça brasileña blanca o prata sin añejamiento.',alternative:'Ron blanco ligero; al sustituirla, el cóctel pasa a ser Caipiríssima.'}},
+  'Caipirinha de fresa':{cachaca:{label:'Cachaça branca/prata para Caipirinha de frutilla',ideal:'Cachaça brasileña blanca o prata sin añejamiento.',alternative:'Ron blanco ligero; cambia el perfil y pasa a ser una Caipiríssima de frutilla.'}},
+  'New York Sour':{bourbon:{label:'Bourbon o rye para New York Sour',ideal:'Bourbon straight o rye whiskey estadounidense; ambos estilos se utilizan en esta receta.',alternative:'Si usas bourbon, prueba rye; si usas rye, prueba bourbon.'}},
+  'French 75':{champagne:{label:'Champagne Brut para French 75',ideal:'Champagne Brut seco y de burbuja fina.',alternative:'Cava Brut o Crémant Brut.'}},
+  'Porn Star Martini':{
+    vodka_van:{label:'Vodka de vainilla para Porn Star Martini',ideal:'Vodka de vainilla, sin exceso de azúcar.',alternative:'Vodka neutro con una pequeña cantidad de jarabe de vainilla.'},
+    champagne:{label:'Espumante Brut de acompañamiento',ideal:'Champagne Brut o espumante Brut seco.',alternative:'Prosecco Brut o Cava Brut.'}
+  },
+  'Mimosa':{prosecco:{label:'Espumante Brut para Mimosa',ideal:'Espumante Brut seco; Prosecco DOC o Cava Brut.',alternative:'Champagne Brut; conserva sequedad y burbuja.'}}
+};
+
+const spiritProfileFor=(recipe,key)=>(spiritRecipeOverrides[recipe.es]&&spiritRecipeOverrides[recipe.es][key])||spiritProfiles[key]||null;
+const ingredientSpiritName=(recipe,key)=>(spiritProfileFor(recipe,key)||{}).label||ING[key][0];
+const spiritGuide=recipe=>{
+  const keys=[...new Set(recipe.ing.map(item=>item[0]).filter(key=>spiritProfileFor(recipe,key)))];
+  if(!keys.length)return '';
+  return '<div class="card spirit-card"><h2>Alcohol recomendado y alternativa</h2>'+
+    keys.map(key=>{
+      const p=spiritProfileFor(recipe,key);
+      return '<div class="spirit-row"><b>'+esc(p.label||ING[key][0])+'</b><div class="spirit-pair"><div><small>Tipo recomendado</small><span>'+esc(p.ideal)+'</span></div><div><small>Alternativa más parecida</small><span>'+esc(p.alternative)+'</span></div></div></div>';
+    }).join('')+
+    '<p class="mut" style="font-size:11px;margin:8px 0 0">La alternativa es una sustitución aproximada; en algunos casos cambia ligeramente el perfil o el nombre clásico del cóctel.</p></div>';
+};
 
 draw();
 </script><script>
