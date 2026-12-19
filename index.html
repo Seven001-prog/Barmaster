@@ -141,8 +141,65 @@ Object.assign(ING,{"vodka_mango":["Vodka sabor mango","Destilado",38,"Mango madu
 
 const BR={cointreau:['Cointreau','Triple Sec'],licor_cafe:['Kahlúa'],aperol:['Aperol'],campari:['Campari'],vermut_r:['Martini Rosso'],vermut_s:['Martini Extra Dry'],angostura:['Angostura'],ramazzotti:['Amaro Ramazzotti'],cynar:['Cynar'],fernet:['Fernet-Branca'],mrosso:['Martini Rosso'],mbianco:['Martini Bianco'],mdry:['Martini Extra Dry'],jager:['Jägermeister'],amaretto:['Disaronno'],baileys:['Baileys'],licor43:['Licor 43'],frangelico:['Frangelico'],gmarnier:['Grand Marnier'],malibu:['Malibu'],chartreuse:['Chartreuse'],lillet:['Lillet']};
 const ALL=()=>R.concat(S.mine),G=id=>ALL().find(r=>r.id==id),catsF=()=>[...new Set(ALL().map(r=>r.cat))];
-const ilist=()=>{const q=norm(S.iq||''),t=S.it||'';return Object.entries(ING).filter(([k,v])=>(!t||v[1]==t)&&(!q||searchHit(q,[v[0],(BR[k]||[]).join(' '),spiritFinderAliases[k]||'',...spiritFinderCatalog.filter(p=>p.key===k).map(p=>[p.style,p.recommended,p.alternative,p.aliases||''].join(' '))].join(' ')))).map(([k,v])=>{const u=ALL().filter(r=>r.ing.some(i=>i[0]==k));const picks=spiritFinderCatalog.map((p,i)=>({p,i})).filter(x=>x.p.key==k&&(!q||searchHit(q,[x.p.style,x.p.recommended,x.p.alternative,x.p.aliases||'',spiritFinderAliases[k]||''].join(' '))));const bottles=picks.length?'<div class="brand-list"><small>Elige una botella para abrir su ficha sensorial y sus cócteles ideales</small>'+picks.map(x=>'<div class="brand-item"><b>'+esc(x.p.style)+'</b><div class="brand-pair"><div><small>Principal</small><b>'+esc(x.p.recommended)+'</b><span>'+esc(x.p.notes)+'</span><button class="btn bottle-select" onclick="openBottleByIndex('+x.i+',\'principal\')">Ver ficha de '+esc(x.p.recommended)+'</button></div><div><small>Alternativa</small><b>'+esc(x.p.alternative)+'</b><span>'+esc(x.p.altNotes)+'</span><button class="btn bottle-select" onclick="openBottleByIndex('+x.i+',\'alternativa\')">Ver ficha de '+esc(x.p.alternative)+'</button></div></div><div class="brand-fit"><b>Mejor encaje:</b> '+esc(x.p.fit)+'</div></div>').join('')+'</div>':'';return '<div class=card><b>'+esc(v[0])+'</b> <span class=tag>'+esc(v[1])+'</span><br><small>Sabor: '+esc(v[3])+(v[2]?' · '+v[2]+'% vol':'')+'</small>'+bottles+'<br><small>Recetas: '+(u.length?u.map(r=>`<a style="color:var(--gold)" onclick="openR(${r.id})">${esc(r.es)}</a>`).join(', '):'aún sin recetas verificadas')+'</small></div>'}).join('')||'<p class=mut>Sin resultados.</p>'};function ings(){const t=S.it||'',ty=[...new Set(Object.values(ING).map(v=>v[1]))].sort();return `<h1>INGREDIENTES</h1><input placeholder='Buscar vodka, whisky, pisco, ron, gin o marca' value='${esc(S.iq||'')}' oninput="S.iq=this.value;$('#il').innerHTML=ilist()"><div class=chips><button class='chip ${t?'':'on'}' onclick="S.it='';draw()">Todas</button>${ty.map(c=>`<button class='chip ${t==c?'on':''}' onclick="S.it='${c}';draw()">${c}</button>`).join('')}</div><div id=il>${ilist()}</div>`}
-function minePage(){return `<h1>MIS RECETAS</h1><button class='btn on' onclick=newR()>＋ Nueva receta</button>${S.mine.map(card).join('')||'<p class=mut>Aún no tienes recetas propias. Las tuyas se distinguen con borde dorado y la etiqueta MÍA.</p>'}`}
+
+const spiritFamilyFor=(k,v)=>{
+ if(/^ron_|^havana_especial/.test(k))return 'Ron';
+ if(/^vodka/.test(k))return 'Vodka';
+ if(/^pisco/.test(k))return 'Pisco';
+ if(/^gin/.test(k))return 'Gin';
+ if(/^(bourbon|rye_whiskey|irish|scotch|whisky_|tennessee|fireball)/.test(k))return 'Whisky';
+ if(/^(tequila|mezcal|cachaca|cognac|brandy)/.test(k))return ({tequila:'Tequila',mezcal:'Mezcal',cachaca:'Cachaça',cognac:'Brandy y coñac',brandy:'Brandy y coñac'})[k]||'Otros destilados';
+ if(/^(vermut_|mrosso|mbianco|mdry|aperol|campari|ramazzotti|cynar|fernet|amaro_)/.test(k))return 'Aperitivos, amari y vermuts';
+ if(/^(prosecco|champagne|espumante)/.test(k))return 'Espumantes';
+ if(/^(vino_|pipeño|port|jerez|oporto)/.test(k))return 'Vinos y generosos';
+ if(/^(cerveza_|beer)/.test(k))return 'Cervezas';
+ if(['Destilado','Bebida espirituosa','Licor','Licor de hierbas','Licor de whisky','Amaro','Vermut','Vino','Espumante','Brandy','Cognac'].includes((v||[])[1]))return 'Licores';
+ return '';
+};
+const spiritFilterGroup=f=>{
+ if(['Ron','Vodka','Pisco','Gin','Whisky','Tequila','Mezcal','Cachaça','Brandy y coñac','Otros destilados'].includes(f))return 'Destilados';
+ if(f==='Licores'||f==='Aperitivos, amari y vermuts')return 'Licores y aperitivos';
+ if(['Espumantes','Vinos y generosos','Cervezas'].includes(f))return 'Vinos y espumantes';
+ return 'Otros ingredientes';
+};
+const ilist=()=>{
+ const q=norm(S.iq||''),filter=S.it||'';
+ const grouped={};
+ const seen={};
+ spiritFinderCatalog.forEach((p,i)=>{
+  const fam=spiritFamilyFor(p.key,ING[p.key]);
+  if(!fam)return;
+  const names=[['principal',p.recommended],['alternativa',p.alternative]];
+  names.forEach(([kind,name])=>{
+   if(!name||/aproximaci[oó]n/i.test(name))return;
+   if(q&&!searchHit(q,[fam,name,p.aliases||'',spiritFinderAliases[p.key]||''].join(' ')))return;
+   if(filter&&spiritFilterGroup(fam)!==filter)return;
+   const id=fam+'|'+norm(name);
+   if(seen[id])return;
+   seen[id]=true;
+   (grouped[fam]||(grouped[fam]=[])).push({name,index:i,kind});
+  });
+ });
+ const alcohol=Object.entries(grouped).sort((a,b)=>a[0].localeCompare(b[0],'es')).map(([fam,items])=>
+  '<section class="card"><h2>'+esc(fam)+' <span class="tag">'+items.length+'</span></h2><div class="brand-list">'+items.sort((a,b)=>a.name.localeCompare(b.name,'es')).map(x=>
+   '<button class="btn" style="width:100%;text-align:left;display:flex;align-items:center;justify-content:space-between;gap:10px;margin:5px 0" onclick="openBottleByIndex('+x.index+',\''+x.kind+'\')"><span>'+esc(x.name)+'</span><span aria-hidden="true">›</span></button>'
+  ).join('')+'</div></section>'
+ ).join('');
+ const ingredients=Object.entries(ING).filter(([k,v])=>{
+  if(spiritFamilyFor(k,v))return false;
+  if(filter&&filter!=='Otros ingredientes')return false;
+  return !q||searchHit(q,[v[0],(BR[k]||[]).join(' '),v[1],spiritFinderAliases[k]||''].join(' '));
+ }).map(([k,v])=>{
+  const recipes=ALL().filter(r=>r.ing.some(i=>i[0]===k));
+  return '<div class="card"><b>'+esc(v[0])+'</b> <span class="tag">'+esc(v[1])+'</span><br><small>Recetas: '+(recipes.length?recipes.map(r=>'<a style="color:var(--gold)" onclick="openR('+r.id+')">'+esc(r.es)+'</a>').join(', '):'aún sin recetas verificadas')+'</small></div>';
+ }).join('');
+ return (alcohol+ingredients)||'<p class="mut">Sin resultados.</p>';
+};
+function ings(){
+ const filter=S.it||'';
+ const groups=['Todos','Destilados','Licores y aperitivos','Vinos y espumantes','Otros ingredientes'];
+ return '<h1>INGREDIENTES</h1><input placeholder="Buscar botella, marca o ingrediente" value="'+esc(S.iq||'')+'" oninput="S.iq=this.value;document.getElementById(\'il\').innerHTML=ilist()"><div class="chips">'+groups.map(g=>'<button class="chip '+((!filter&&g==='Todos')||filter===g?'on':'')+'" onclick="S.it=\''+(g==='Todos'?'':g)+'\';draw()">'+g+'</button>').join('')+'</div><div id="il">'+ilist()+'</div>';
+}
 const newR=()=>{S.ed={id:null,es:'',en:'',glass:'Rocks',ice:'Cubos',tech:'Build',garnish:'',steps:'',photo:'',rows:[{k:'',v:'',u:'oz'}]};S.err='';draw()};
 const edit=id=>{const r=G(id);S.ed={id,es:r.es,en:r.en,glass:r.glass,ice:r.ice,tech:r.tech,garnish:r.garnish==='Ninguna'?'':r.garnish,steps:r.steps.join('\n'),photo:r.photo||'',rows:r.ing.map(([k,m])=>({k,v:String(Math.round(m/30*100)/100),u:'oz'}))};S.err='';draw()};
 const del=id=>{if(S.dc!==id){S.dc=id;draw();return}S.mine=S.mine.filter(r=>r.id!=id);S.fav=S.fav.filter(x=>x!=id);S.hist=S.hist.filter(x=>x!=id);S.sel=null;S.dc=null;save();draw()};
