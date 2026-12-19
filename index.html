@@ -153,7 +153,7 @@ const spiritFamilyFor=(k,v)=>{
  if(/^(prosecco|champagne|espumante)/.test(k))return 'Espumantes';
  if(/^(vino_|pipeño|port|jerez|oporto)/.test(k))return 'Vinos y generosos';
  if(/^(cerveza_|beer)/.test(k))return 'Cervezas';
- if(['Destilado','Bebida espirituosa','Licor','Licor de hierbas','Licor de whisky','Amaro','Vermut','Vino','Espumante','Brandy','Cognac'].includes((v||[])[1]))return 'Licores';
+ if(/destil|espirituosa|licor|amaro|vermut|vino|espumante|brandy|cognac|whisky|aperitivo|cerveza|amargo|bitter/i.test((v||[])[1]||''))return 'Licores';
  return '';
 };
 const spiritFilterGroup=f=>{
@@ -163,6 +163,7 @@ const spiritFilterGroup=f=>{
  return 'Otros ingredientes';
 };
 const ilist=()=>{
+ if(!S._finderCoverage){Object.entries(spiritBrandExamples).forEach(([k,names])=>{if(!ING[k]||spiritFinderCatalog.some(p=>p.key===k)||!spiritFamilyFor(k,ING[k]))return;const pair=(names||[]).filter(Boolean);if(!pair.length)return;spiritFinderCatalog.push({key:k,style:ING[k][0],recommended:pair[0],notes:'Ficha individual pendiente de documentación específica.',alternative:pair[1]||pair[0],altNotes:'Alternativa incluida en las recomendaciones de recetas.',fit:'Consulta las recetas relacionadas de esta familia.',aliases:(pair.join(' ')+' '+(spiritFinderAliases[k]||'')),source:'Catálogo de recomendaciones de BARMASTER'});});S._finderCoverage=true;}
  const q=norm(S.iq||''),filter=S.it||'';
  const grouped={};
  const seen={};
