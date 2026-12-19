@@ -933,6 +933,18 @@ const spiritBrandRecipeOverrides={
 'French 75':{champagne:['Moët & Chandon Brut Impérial','Mumm Grand Cordon Brut']},'Porn Star Martini':{champagne:['Moët & Chandon Brut Impérial','Mumm Grand Cordon Brut']}
 };
 const spiritBrandFor=(r,k)=>{const v=(spiritBrandRecipeOverrides[r.es]||{})[k]||spiritBrandExamples[k];return v?{recommended:v[0],alternative:v[1]}:null;};
+
+const spiritGuideV2=recipe=>{
+  const keys=[...new Set(recipe.ing.map(item=>item[0]).filter(key=>spiritBrandFor(recipe,key)))];
+  if(!keys.length)return spiritGuide(recipe);
+  return spiritGuide(recipe)+'<div class="card spirit-card"><h2>Marcas recomendadas para esta receta</h2>'+
+    keys.map(key=>{
+      const p=spiritBrandFor(recipe,key);
+      return '<div class="spirit-row"><b>'+esc(ingredientSpiritName(recipe,key))+'</b><div class="spirit-pair"><div><small>Botella recomendada</small><span>'+esc(p.recommended)+'</span></div><div><small>Alternativa</small><span>'+esc(p.alternative)+'</span></div></div></div>';
+    }).join('')+
+    '<p class="mut" style="font-size:11px;margin:8px 0 0">Las alternativas pueden cambiar ligeramente el perfil del cóctel. Cuando se indica una aproximación, no equivale a la botella original.</p></div>';
+};
+
 const spiritFinderAliases={"vodka":"vodka neutro neutral original","vodka_van":"vodka vainilla vanilla","bourbon":"whisky whiskey bourbon americano","rye_whiskey":"whisky whiskey rye centeno","irish":"whisky whiskey irlandes","scotch":"whisky whiskey escoces blended","scotch_single":"whisky whiskey single malt islay turba ahumado","whisky_miel":"whisky whiskey miel honey","ron_b":"ron rum blanco white cubano","ron_o":"ron rum oscuro dark","ron_bs":"ron rum blackstrap melaza","ron_jam":"ron rum jamaicano jamaica añejo","ron_agr":"ron rum martinica","ron_overproof":"ron rum overproof alta graduacion","gin":"gin ginebra london dry old tom","pisco":"pisco chileno transparente","pisco_ach":"pisco mezcla cepas acholado","tequila":"tequila blanco plata 100 agave","mezcal":"mezcal espadin agave","cachaca":"cachaca cachaça caipirinha","cognac":"cognac coñac brandy","vodka_mango":"vodka mango absolut mango","vodka_raspberri":"vodka frambuesa raspberry absolut raspberri","vodka_peach":"vodka durazno melocoton peach","vodka_pears":"vodka pera pears","vodka_mandrin":"vodka mandarina mandarin","vodka_lime":"vodka lima lime","vodka_grapefruit":"vodka pomelo grapefruit","vodka_watermelon":"vodka sandia watermelon","vodka_passionfruit":"vodka maracuya passion fruit","vodka_citron":"vodka limon citron","havana_especial":"ron dorado havana club especial","jager_manifest":"jagermeister manifest","jager_scharf":"jagermeister scharf jengibre","jager_coldbrew":"jagermeister cold brew cafe","ron_dorado":"ron dorado oro havana especial bacardi carta oro","ron_spiced":"ron especiado spiced bacardi","jager_orange":"jagermeister orange naranja","jager_winter":"jagermeister winter edition","gin_ten":"gin tanqueray no ten numero 10 citrico","vodka_apple":"vodka manzana apple absolut juice apple"};;;;
 
 Object.assign(ING,{
