@@ -494,6 +494,10 @@ Object.assign(bottlePhotos,{
  "Jägermeister Original + especias cálidas (aproximación)":bottlePhotos["Jägermeister Original"],
  "Tanqueray London Dry (menor graduación)":bottlePhotos["Tanqueray London Dry"]
 });
+/* La variante con canela usa la botella base de Carolans, no un envase distinto. */
+Object.assign(bottlePhotos,{
+ "Carolans con canela (aproximación)":bottlePhotos["Carolans Irish Cream"]
+});
 const bottlePhotoThumb=name=>{
  const url=bottlePhotos[name];
  return url
