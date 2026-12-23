@@ -788,14 +788,25 @@ Object.assign(bottlePhotos,{
  "Capel Reservado Transparente 40°":"https://i5.walmartimages.cl/asr/4e32e5f8-f1fd-4b5e-9aa9-0ce47828de53.56e79434e4eb45302cfd48bd00c0cbee.png?odnBg=FFFFFF&odnHeight=612&odnWidth=612",
  "Capel 40° Doble Destilado Reservado Transparente":"https://i5.walmartimages.cl/asr/4e32e5f8-f1fd-4b5e-9aa9-0ce47828de53.56e79434e4eb45302cfd48bd00c0cbee.png?odnBg=FFFFFF&odnHeight=612&odnWidth=612"
 });
+const bottlePhotoUrl=name=>{
+ if(!name)return '';
+ let url=bottlePhotos[name]||'';
+ if(!url){
+  const target=norm(name);
+  const match=Object.entries(bottlePhotos).find(([key])=>norm(key)===target);
+  if(match)url=match[1];
+ }
+ if(!url)return '';
+ return url+(url.includes('?')?'&':'?')+'bm=20261223-2';
+};
 const bottlePhotoThumb=name=>{
- const url=bottlePhotos[name];
+ const url=bottlePhotoUrl(name);
  return url
   ? '<span class="finder-thumb"><img src="'+esc(url)+'" data-original="'+esc(url)+'" alt="Botella '+esc(name)+'" loading="lazy" referrerpolicy="no-referrer" onerror="if(!this.dataset.proxyTried){this.dataset.proxyTried=\'1\';this.src=\'https://images.weserv.nl/?url=\'+encodeURIComponent(this.dataset.original);return}this.remove();this.parentNode.textContent=\'🥃\'"></span>'
   : '<span class="finder-thumb">🥃</span>';
 };
 const bottlePhotoHero=name=>{
- const url=bottlePhotos[name];
+ const url=bottlePhotoUrl(name);
  return url
   ? '<div class="bottle-hero"><img src="'+esc(url)+'" data-original="'+esc(url)+'" alt="Botella '+esc(name)+'" loading="lazy" referrerpolicy="no-referrer" onerror="if(!this.dataset.proxyTried){this.dataset.proxyTried=\'1\';this.src=\'https://images.weserv.nl/?url=\'+encodeURIComponent(this.dataset.original);return}this.style.display=\'none\';this.nextElementSibling.style.display=\'flex\'"><span style="display:none;flex-direction:column;align-items:center;gap:6px;font-size:38px;color:var(--mut)">🥃<small>Fotografía no disponible</small></span></div>'
   : '<div class="bottle-hero no-photo">🥃<small>Fotografía pendiente de verificar</small></div>';
