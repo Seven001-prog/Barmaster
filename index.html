@@ -495,8 +495,15 @@ Object.assign(bottlePhotos,{
  "Tanqueray London Dry (menor graduación)":bottlePhotos["Tanqueray London Dry"]
 });
 /* La variante con canela usa la botella base de Carolans, no un envase distinto. */
+Object.assign(bottlePhotos,{"Carolans con canela (aproximación)":bottlePhotos["Carolans Irish Cream"]});
+/* Fotos de gin que faltaban en las fichas de marcas ampliadas. */
 Object.assign(bottlePhotos,{
- "Carolans con canela (aproximación)":bottlePhotos["Carolans Irish Cream"]
+  "Bombay Sapphire":"https://static.thcdn.com/productimg/original/12798398-1245176577125062.jpg",
+  "Bombay Dry Gin":"https://www.continente.pt/dw/image/v2/BDVS_PRD/on/demandware.static/-/Sites-col-master-catalog/default/dw7a551697/images/col/770/7707836-frente.jpg?sh=2000&sw=2000",
+  "Roku Japanese Craft Gin":"https://bwhdrinks.co.uk/wp-content/uploads/2019/08/Roku-Gin-1.jpg",
+  "Tanqueray Flor de Sevilla":"https://www.caveroyale.ch/app/uploads/2026/04/Gin-Tanqueray-Sevilla.png",
+  "Tanqueray Rangpur":"https://themaltgallery.com/cdn/shop/products/TMG-0964.jpg?v=1627891673",
+  "Kantal Gin":"https://tost.cl/cdn/shop/products/20LC175.png?v=1741099283&width=1000"
 });
 const bottlePhotoThumb=name=>{
  const url=bottlePhotos[name];
