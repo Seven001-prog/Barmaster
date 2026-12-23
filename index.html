@@ -1624,6 +1624,29 @@ const auditedPhotoURLs2026i={
 };
 R.filter(r=>!r.photo&&auditedPhotoURLs2026i[r.es]).forEach(r=>{r.photo=auditedPhotoURLs2026i[r.es];});
 
+
+/* Décima tanda: completar imágenes de los últimos highballs, sours y spritz. */
+const auditedPhotoURLs2026j={
+  "Absolut Apple Mule": "https://www.absolutdrinks.com/cdn-cgi/image/fit%3Dcover%2Cformat%3Dauto%2Cheight%3D414%2Cquality%3D55%2Cwidth%3D414/wp-content/uploads/recipe_yule_16x9_0df5aa3f3e161b5d9c16c0b79382b1d3.jpg",
+  "Nobel Fire Ginger Highball": "https://cocktailfun.com/img/webp/chilcano.webp",
+  "Diablo Rosé Spritz": "https://www.vinetur.com/imagenes/2019/agosto/28/vino_rosado_cocktail.jpg",
+  "SKYY Blood Orange Spritz": "https://www.skyyvodka.com/app/uploads/2023/03/products-skyy-infusions-bloodorange-fullsize.jpg",
+  "Eristoff Black Berry Mule": "https://drinkpax.com/cdn/shop/articles/image1_d1cc6e47-fd58-4854-b717-789c02924795_1600x.jpg?v=1727565624",
+  "Puklaro Mule": "https://www.sligro.nl/recepten/2022/12/vodka-mule/_jcr_content/image.coreimg.jpeg/1668074972502/productbanner-fevertree.jpeg",
+  "Ballantine’s 7 Apple Highball": "https://hips.hearstapps.com/hmg-prod/images/ed-greentea-appleginger-099-1493395450.jpeg",
+  "Nobel Apple Ginger Highball": "https://drimaco.com/images/cocktails/hunters-apple.webp",
+  "Nobel Honey Sour": "https://kolmenares.cl/cdn/shop/articles/Kolmenares_Blog_Pisco.jpg?v=1690036257",
+  "Aperol Vodka": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/27/cd/4a/54/conference-of-the-birds.jpg?h=500&s=1&w=900",
+  "Absolut Grapefruit Highball": "https://assets.gqindia.com/photos/68871b8a8fb48dce5f569825/master/w_1600%2Cc_limit/drink_grapefruit-and-tonic_1x1.jpg",
+  "Absolut Watermelon Cooler": "https://www.reservebar.com/_next/image?q=75&url=https%3A%2F%2Fassets.liquidcommerce.co%2Fcatalog%2Fimages%2Flc4s5vdvs7wt7ocw9dsq.png&w=1080",
+  "Passionfruit Vodka Sour": "https://images.squarespace-cdn.com/content/v1/5f0d891ce316c2259bf01c87/1631586805266-X8JWGGWRWNLDGI9WOJ1P/Classic%2BBottled%2BCocktails-%2BAUG%2B%2872%29.png?format=1500w",
+  "Pineapple Vodka Soda": "https://dionysus.ph/assets/drink-island-breeze-DxMG7QJE.jpg",
+  "Pisco Rosé Spritz": "https://images.ctfassets.net/f9z36dqlmpno/3Zc1FRQ6x9x5ou1xMvz8YL/28c00422f0ea64146b2b8d33062f8477/AI_-_Rabarber_og_Rose_Spritz.jpg?q=75&w=3840",
+  "Amaro Ramazzotti & Tonic": "https://www.comidaereceitas.com.br/img/sizeswp/1200x675/2020/12/ramazoti.jpg",
+  "Martini Rosso & Soda": "https://panoli.mx/cdn/shop/products/Martini-Rosso-Aperitivo-Vermouth-Destilado-1000ml-3_1024x1024.jpg?v=1676042049"
+};
+R.filter(r=>!r.photo&&auditedPhotoURLs2026j[r.es]).forEach(r=>{r.photo=auditedPhotoURLs2026j[r.es];});
+
 try{draw()}catch(e){console.error('BARMASTER startup error:',e);const a=document.getElementById('app');if(a)a.innerHTML='<section class="card"><h2>Error al iniciar BARMASTER</h2><p>Tus datos guardados no se han borrado.</p><pre style="white-space:pre-wrap">'+String(e&&e.stack||e)+'</pre></section>'}
 </script><script>
 if ('serviceWorker' in navigator) {
