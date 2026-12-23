@@ -1564,6 +1564,17 @@ const auditedPhotoURLs2026e={
 };
 R.filter(r=>!r.photo&&auditedPhotoURLs2026e[r.es]).forEach(r=>{r.photo=auditedPhotoURLs2026e[r.es];});
 
+
+/* Sexta tanda: imágenes precisas para serves clásicos de ron, tequila y vodka. */
+const auditedPhotoURLs2026f={
+  "Cuba Libre Especial": "https://d1kvfoyrif6wzg.cloudfront.net/assets/images/655/60238/none_94712dd4982b73f6eb07ed36bf0d8ca9_94712dd.JPEG",
+  "Don Julio Añejo Old Fashioned": "https://publish.purewow.net/wp-content/uploads/sites/2/2020/08/anejo-old-fashioned.png?fit=680%2C613",
+  "Absolut Lime Mule": "https://assets.vogue.in/photos/688741b551c7fe3b1a3464f1/master/w_1600%2Cc_limit/drink_absolut-lime-mule_1x1.jpg",
+  "Ron Reserva Ocho Old Fashioned": "https://assets.bacardicontenthub.com/m/677f8032b34201ba/Large_3000_JPG-BACARDI_OchoOldFashioned_LifestyleAsset_PKX.jpg",
+  "Chivas 18 Sour": "https://ik.imagekit.io/cvygf2xse/chivas/wp-content/uploads/2022/05/chivas_sour_Crop_top-scaled.jpg?tr=q-80%2Cw-2560"
+};
+R.filter(r=>!r.photo&&auditedPhotoURLs2026f[r.es]).forEach(r=>{r.photo=auditedPhotoURLs2026f[r.es];});
+
 try{draw()}catch(e){console.error('BARMASTER startup error:',e);const a=document.getElementById('app');if(a)a.innerHTML='<section class="card"><h2>Error al iniciar BARMASTER</h2><p>Tus datos guardados no se han borrado.</p><pre style="white-space:pre-wrap">'+String(e&&e.stack||e)+'</pre></section>'}
 </script><script>
 if ('serviceWorker' in navigator) {
