@@ -1471,6 +1471,36 @@ addLuckiaRecipe(mk2b({es:'Bobby Burns',en:'Bobby Burns',cat:'Clásico',glass:'Co
 
 addLuckiaRecipe(mk2b({es:'Monte Carlo',en:'Monte Carlo',cat:'Clásico',glass:'Rocks',ice:'Cubos',tech:'Stir',ing:[['rye_whiskey',60],['benedictine',15],['angostura',0,'1 dash']],steps:['Agrega el rye whiskey, Bénédictine y Angostura a un vaso mezclador con hielo.','Remueve hasta enfriar.','Cuela sobre un cubo grande de hielo en un vaso rocks.'],garnish:'Twist de limón',nota:'Clásico de rye con Bénédictine, similar en estructura a un Manhattan pero sin vermut. La receta de Difford’s Guide usa 2 oz de rye, ½ oz de Bénédictine y 1 golpe de Angostura.',cl:'adapt',src:'Difford’s Guide – Monte Carlo; Angostura – Monte Carlo.',url:'https://www.diffordsguide.com/cocktails/recipe/2506/monte-carlo'}));
 
+
+/* Fotografías verificadas para recetas que aún no tenían imagen. Se conservan las fotos ya asignadas. */
+const auditedPhotoURLs2026={
+  "Absolut Raspberri Collins": "https://i.pinimg.com/474x/6b/36/71/6b367163813d096d4b7f07b575dc0c63.jpg",
+  "Absolut Citron Gimlet": "https://www.simplejoy.com/wp-content/uploads/2024/02/gimlet-drink-recipe-vodka-683x1024.webp",
+  "Absolut Watermelon Cosmopolitan": "https://bols.com/cdn/shop/files/watermelon-cosmopolitan-2-bols-cocktails.png?v=1712233266&width=564",
+  "Absolut Pears Martini": "https://www.homewetbar.com/cdn/shop/articles/the-best-pear-martini-recipe-993016.jpg?v=1725064222&width=2048",
+  "Bee’s Knees": "https://koala.sh/api/image/v2-1e80a2-mg9b8.jpg?dream=&height=1024&width=1536",
+  "Canchánchara": "https://ik.imagekit.io/b3p3m3nts/recipes/d706f49b-d6f4-4342-9ffc-b003ccfaf75f/canchanchara-recipe_WMJaP1C6s.webp",
+  "Bloody Mary": "https://www.juomavarasto.com/tuotekuvat/1500x1500/Bloody-Mary-cocktail-drink-recipe-how-to-make-resepti-drinkki-instruktion.png",
+  "Tommy’s Margarita": "https://officialcocktails.com/cocktail-images/tommy_s_margarita.jpeg",
+  "Pisco Punch": "https://jameaperu.com/assets/images/2026/05/pisco-punch_800x534.webp",
+  "Trinidad Sour": "https://cdn.twistandtoast.com/uploads/2024/03/Trinidad-Sour-Trinidad-Sour_Featured_2-1024x1536.jpg",
+  "Tuxedo": "https://drimaco.com/_next/image?q=75&url=%2Fimages%2Fcocktails%2Ftuxedo.webp&w=1920",
+  "Between the Sheets": "https://cocktailclub.com/_next/image?q=75&url=https%3A%2F%2Fcocktailclub.fra1.digitaloceanspaces.com%2Fd1574fd42bfb02dfc9479a8d52724872a964dd7d7d954ac90c21072edaca0e77%3F&w=3840",
+  "Remember the Maine": "https://images.squarespace-cdn.com/content/v1/5bcccf8b9b7d15579477a125/7eba482b-5bb7-4cb6-b88c-b7a71e526a9c/remember%2Bthe%2Bmain.jpg",
+  "Porto Flip": "https://bettercocktail.com/_astro/porto-flip.Cts2mYk9_Z1QohmR.webp",
+  "Spicy Fifty": "https://577951ca.delivery.rocketcdn.me/wine-dharma/uploads/2023/07/Spicy-Fifty-Cocktail-ricetta-originale-con-ingredienti-e-dosi.jpg",
+  "Dry Martini": "https://asterleybros.com/cdn/shop/articles/682fc3e0d3b96619817dbd02-1747982385084_ea1bf973-819a-49ce-9bec-40876c831b1a.jpg?v=1748263667&width=1100",
+  "Blood and Sand": "https://ik.imagekit.io/bhug69xts/blood-and-sand.png",
+  "Little Italy": "https://images.squarespace-cdn.com/content/v1/54650254e4b099303e2bdb93/1418223942215-FFJ9MX0K767J12JTJ96L/LIttle%2BItaly.jpeg?format=1000w",
+  "Corn ’n’ Oil": "https://cdn.shopify.com/s/files/1/0940/9170/6679/files/corn_n_oil_cocktail_blog_post.jpg?v=1755549589",
+  "Gibson": "https://www.cocktailmag.fr/media/k2/items/cache/gibson.jpg",
+  "Bobby Burns": "https://images.cocktailwave.com/bobby-burns.png",
+  "Monte Carlo": "https://cdn.diffords.com/contrib/stock-images/2020/07/5f0ec229d5e2d.jpg",
+  "Mezcal Margarita": "https://mycocktailrecipes.com/_next/image?q=70&url=%2Fapi%2Fmedia%2Ffile%2Fmezcal_margarita_cocktail-400x400.webp&w=828",
+  "Navy Strength Gimlet": "https://us.fourpillarsgin.com/cdn/shop/articles/200226_FourPillars_3_Gimlet_367_52cc4210-f3fd-4943-9e9a-173149c468bd.jpg?v=1727326268&width=1100"
+};
+R.filter(r=>!r.photo&&auditedPhotoURLs2026[r.es]).forEach(r=>{r.photo=auditedPhotoURLs2026[r.es];});
+
 try{draw()}catch(e){console.error('BARMASTER startup error:',e);const a=document.getElementById('app');if(a)a.innerHTML='<section class="card"><h2>Error al iniciar BARMASTER</h2><p>Tus datos guardados no se han borrado.</p><pre style="white-space:pre-wrap">'+String(e&&e.stack||e)+'</pre></section>'}
 </script><script>
 if ('serviceWorker' in navigator) {
