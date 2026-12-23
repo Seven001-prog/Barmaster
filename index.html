@@ -28,6 +28,21 @@ nav button{flex:1;background:none;border:0;color:var(--mut);padding:12px 2px;fon
 .spirit-pair small{display:block;color:var(--gold);font-size:11px;margin-bottom:3px}
 .spirit-pair span{display:block;font-size:12px;line-height:1.35}
 .brand-list{display:grid;gap:8px;margin:10px 0}.brand-item{background:#211b14;border:1px solid var(--line);border-radius:10px;padding:9px}.brand-pair{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:7px 0}.brand-pair>div{background:#19150f;border-radius:8px;padding:8px;min-width:0}.brand-pair small{display:block;color:var(--gold);font-size:11px;margin-bottom:4px}.brand-pair b{display:block;font-size:13px}.brand-pair span{display:block;font-size:11px;line-height:1.35;margin-top:4px}.brand-fit{font-size:11px;line-height:1.4;color:var(--mut)}
+.finder-item{width:100%;text-align:left;display:flex;align-items:center;gap:11px;min-height:76px;margin:5px 0;padding:8px 10px;border-radius:12px}
+.finder-thumb{width:52px;height:62px;flex:0 0 52px;border-radius:9px;background:#f6f3ed;display:flex;align-items:center;justify-content:center;overflow:hidden;font-size:24px}
+.finder-thumb img{width:100%;height:100%;object-fit:contain;padding:3px;display:block}
+.finder-copy{flex:1;min-width:0}
+.finder-name{display:block;font-size:13px;line-height:1.3;font-weight:650;white-space:normal}
+.finder-type{display:block;font-size:11px;line-height:1.3;color:var(--mut);margin-top:4px}
+.finder-arrow{color:var(--gold);font-size:20px}
+.finder-ingredient{display:flex;align-items:center;gap:12px}
+.ingredient-thumb{width:48px;height:48px;flex:0 0 48px;border-radius:10px;background:#211b14;display:flex;align-items:center;justify-content:center;font-size:25px}
+.finder-ingredient-copy{min-width:0;flex:1}
+.bottle-hero{height:220px;background:#f7f5f0;border-radius:14px;overflow:hidden;display:flex;align-items:center;justify-content:center;margin:10px 0 14px}
+.bottle-hero img{width:100%;height:100%;object-fit:contain;padding:12px}
+.bottle-hero.no-photo{flex-direction:column;gap:6px;color:var(--mut);font-size:38px}
+.bottle-hero small{font-size:12px}
+@media(max-width:380px){.finder-thumb{width:48px;flex-basis:48px;height:58px}.ingredient-thumb{width:44px;height:44px;flex-basis:44px}}
 .bottle-select{width:100%;white-space:normal;font-size:12px;padding:8px 10px;min-height:38px;margin-top:7px;border-color:var(--gold)}.bottle-head{padding:10px 0 2px}.bottle-head h1{margin:8px 0 3px}.bottle-cocktail{margin:8px 0;padding:10px}.bottle-cocktail p{font-size:13px;line-height:1.4;margin:6px 0 9px}.bottle-spec{display:grid;gap:10px}.bottle-spec>div{border-bottom:1px solid var(--line);padding:0 0 9px}.bottle-spec>div:last-child{border-bottom:0;padding-bottom:0}.bottle-spec small,.bottle-tones>small{display:block;color:var(--gold);font-size:11px;margin-bottom:4px}.bottle-spec b{display:block;font-size:13px;font-weight:500;line-height:1.45}.bottle-tones{margin-top:12px}.bottle-tones .chips{flex-wrap:wrap;overflow:visible;padding:5px 0}.bottle-tones .tag{margin:2px}
 @media(max-width:380px){.brand-pair{grid-template-columns:1fr}}
 @media(max-width:380px){.spirit-pair{grid-template-columns:1fr}}
@@ -163,6 +178,54 @@ const spiritFilterGroup=f=>{
  if(['Espumantes','Vinos y generosos','Cervezas'].includes(f))return 'Vinos y espumantes';
  return 'Otros ingredientes';
 };
+/* Fotos de producto: cada URL corresponde al nombre exacto indicado. */
+const bottlePhotos={
+ "Absolut Original":"https://static.tastingcollection.com/media/catalog/product/a/b/absolut-vodka-70cl.jpg.webp?height=1400&image-type=image&store=fr&width=1400",
+ "Smirnoff No. 21":"https://images.ctfassets.net/vvbow7h7clgh/4dSEvr2WCn59ZgW6Hw826d/9467e35d2eeff0498b4055992ab35c1d/d0eb8e60454d33c2a2fe1a3639993e18c329e7e7.png",
+ "Havana Club 3 Años":"https://static.insales-cdn.com/images/products/1/1161/2848900233/img_products_havana-club-1-Photoroom.jpg",
+ "BACARDÍ Carta Blanca":"https://www.thewinebox.co.uk/cdn/shop/products/Bacardi-Carta-Blanca.png?v=1665009225&width=1080",
+ "BACARDÍ Carta Oro":"https://ehonigwein.de/16836-thickbox_default/bacardi-carta-oro-rum-700-ml.jpg",
+ "Havana Club Especial":"https://www.galeriaalkoholi.pl/img/products/1/1_max.jpg",
+ "Tanqueray London Dry":"https://alcornoque.mx/cdn/shop/products/ginebra-tanqueray.jpg?v=1633402277",
+ "El Gobernador Reservado 40°":"https://unimarc.vtexassets.com/arquivos/ids/248592/000000000000697718-UN-01.jpg.jpg?v=638816402535400000",
+ "Aperol":"https://www.carrefour.it/on/demandware.static/-/Sites-carrefour-master-catalog-IT/default/dwc7644c9e/large/APEROLAPERITIVOCL70-8002230000302-1.png",
+ "Campari":"https://camperdowncellars.com.au/cdn/shop/files/CLG-8327729-1_2__clipped_rev_1_600x.png?v=1722808922",
+ "Jägermeister Original":"https://camperdowncellars.com.au/cdn/shop/products/Jagermeister-700ml-clipped_rev_1_2000x.png?v=1654228645",
+ "Malibu Original":"https://vinosylicores.hn/cdn/shop/files/107_1000x1000.jpg?v=1764965419",
+ "Jameson Original":"https://images.cdn.shop.supervalu.ie/1012072003_596",
+ "Alto del Carmen Reservado Transparente 40°":"https://dojiw2m9tvv09.cloudfront.net/79333/product/dsc000577430.jpg?t=1686079935",
+ "Cachaça 51":"https://digitalcontent.api.tesco.com/v2/media/ghs/fe11014c-33a2-44e9-9f69-5b4040103701/snapshotimagehandler_1603510166.jpeg",
+ "Pisco Mistral Nobel 40°":"https://woodencork.com/cdn/shop/products/PiscoMistralNobelPiscoReservado40.png?v=1699067024",
+ "Kahlúa Original":"https://kentstreetcellars.myshopify.com/cdn/shop/products/kahlua-coffee-liqueur-original-700ml.png",
+ "Jack Daniel’s Tennessee Honey":"https://www.winedispensary.com/cdn/shop/files/tennesee_honey_01_opt.png?v=1705090042"
+};
+const bottlePhotoThumb=name=>{
+ const url=bottlePhotos[name];
+ return url
+  ? '<span class="finder-thumb"><img src="'+esc(url)+'" alt="Botella '+esc(name)+'" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove();this.parentNode.textContent=\\'🥃\\'"></span>'
+  : '<span class="finder-thumb">🥃</span>';
+};
+const bottlePhotoHero=name=>{
+ const url=bottlePhotos[name];
+ return url
+  ? '<div class="bottle-hero"><img src="'+esc(url)+'" alt="Botella '+esc(name)+'" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display=\\'none\\';this.nextElementSibling.style.display=\\'flex\\'"><span style="display:none;flex-direction:column;align-items:center;gap:6px;font-size:38px;color:var(--mut)">🥃<small>Fotografía no disponible</small></span></div>'
+  : '<div class="bottle-hero no-photo">🥃<small>Fotografía pendiente de verificar</small></div>';
+};
+const ingredientIcon=(key,v)=>{
+ const t=norm(key+' '+v[0]);
+ if(/limon|lima|naranja|pomelo|citric/.test(t))return '🍋';
+ if(/menta|hierba|romero|albahaca/.test(t))return '🌿';
+ if(/pina|tropical/.test(t))return '🍍';
+ if(/azucar|jarabe|granadina|miel/.test(t))return '🍯';
+ if(/cafe|espresso/.test(t))return '☕';
+ if(/agua|soda|tonica|ginger/.test(t))return '💧';
+ if(/coco/.test(t))return '🥥';
+ if(/huevo/.test(t))return '🥚';
+ if(/fruta|frutilla|fresa|durazno|mango|maracuya|arandano/.test(t))return '🍓';
+ if(/crema|leche|lacteo/.test(t))return '🥛';
+ if(/sal|amargo|bitters/.test(t))return '🧂';
+ return '🥄';
+};
 const ilist=()=>{
  if(!S._finderCoverage){Object.entries(spiritBrandExamples).forEach(([k,names])=>{if(!ING[k]||spiritFinderCatalog.some(p=>p.key===k)||!spiritFamilyFor(k,ING[k]))return;const pair=(names||[]).filter(Boolean);if(!pair.length)return;spiritFinderCatalog.push({key:k,style:ING[k][0],recommended:pair[0],notes:'Ficha individual pendiente de documentación específica.',alternative:pair[1]||pair[0],altNotes:'Alternativa incluida en las recomendaciones de recetas.',fit:'Consulta las recetas relacionadas de esta familia.',aliases:(pair.join(' ')+' '+(spiritFinderAliases[k]||'')),source:'Catálogo de recomendaciones de BARMASTER'});});S._finderCoverage=true;}
  const q=norm(S.iq||''),filter=S.it||'';
@@ -184,7 +247,7 @@ const ilist=()=>{
  });
  const alcohol=Object.entries(grouped).sort((a,b)=>a[0].localeCompare(b[0],'es')).map(([fam,items])=>
   '<section class="card"><h2>'+esc(fam)+' <span class="tag">'+items.length+'</span></h2><div class="brand-list">'+items.sort((a,b)=>a.name.localeCompare(b.name,'es')).map(x=>
-   '<button class="btn" style="width:100%;text-align:left;display:flex;align-items:center;justify-content:space-between;gap:10px;margin:5px 0" onclick="openBottleByIndex('+x.index+',\''+x.kind+'\')"><span>'+esc(x.name)+'</span><span aria-hidden="true">›</span></button>'
+   '<button class="btn finder-item" onclick="openBottleByIndex('+x.index+',\\''+x.kind+'\\')">'+bottlePhotoThumb(x.name)+'<span class="finder-copy"><span class="finder-name">'+esc(x.name)+'</span><span class="finder-type">'+(x.kind==='principal'?'Recomendación principal':'Alternativa')+'</span></span><span class="finder-arrow" aria-hidden="true">›</span></button>'
   ).join('')+'</div></section>'
  ).join('');
  const ingredients=Object.entries(ING).filter(([k,v])=>{
@@ -193,7 +256,7 @@ const ilist=()=>{
   return !q||searchHit(q,[v[0],(BR[k]||[]).join(' '),v[1],spiritFinderAliases[k]||''].join(' '));
  }).map(([k,v])=>{
   const recipes=ALL().filter(r=>r.ing.some(i=>i[0]===k));
-  return '<div class="card"><b>'+esc(v[0])+'</b> <span class="tag">'+esc(v[1])+'</span><br><small>Recetas: '+(recipes.length?recipes.map(r=>'<a style="color:var(--gold)" onclick="openR('+r.id+')">'+esc(r.es)+'</a>').join(', '):'aún sin recetas verificadas')+'</small></div>';
+  return '<div class="card finder-ingredient"><span class="ingredient-thumb">'+ingredientIcon(k,v)+'</span><div class="finder-ingredient-copy"><b>'+esc(v[0])+'</b> <span class="tag">'+esc(v[1])+'</span><br><small>Recetas: '+(recipes.length?recipes.map(r=>'<a style="color:var(--gold)" onclick="openR('+r.id+')">'+esc(r.es)+'</a>').join(', '):'aún sin recetas verificadas')+'</small></div></div>';
  }).join('');
  return (alcohol+ingredients)||'<p class="mut">Sin resultados.</p>';
 };
@@ -1346,7 +1409,7 @@ const bottleDetailPage=()=>{
  const recipes=ALL().filter(r=>r.ing.some(i=>i[0]===p.key));
  const notes=d?'<div class="card"><h2>Perfil sensorial documentado</h2><p><b>Estilo:</b> '+esc(d.style||p.style)+'</p><p><b>Graduación:</b> '+esc(d.abv||'No confirmada para este mercado')+'</p><p><b>Color:</b> '+esc(d.color||'No especificado por la fuente consultada')+'</p><p><b>Notas:</b> '+esc((d.tones||[]).join(', '))+'</p><p><b>Aroma:</b> '+esc(d.aroma||'No especificado')+'</p><p><b>Paladar:</b> '+esc(d.palate||'No especificado')+'</p><p><b>Cuerpo:</b> '+esc(d.body||'No especificado')+'</p><p><b>Final:</b> '+esc(d.finish||'No especificado')+'</p><p><b>Qué aporta al cóctel:</b> '+esc(d.effect||p.notes)+'</p><p><small>Fuente: '+esc(d.source||'Referencia de estilo')+(d.url?' · <a href="'+esc(d.url)+'" target="_blank" rel="noopener">consultar fuente</a>':'')+'</small></p></div>':'<div class="card"><h2>Perfil disponible</h2><p><b>Estilo:</b> '+esc(p.style)+'</p><p><b>Notas orientativas:</b> '+esc(sel.kind==='principal'?p.notes:p.altNotes)+'</p><p><b>Graduación, color y cata:</b> No dispongo de una ficha oficial individual verificada para esta botella y mercado. No voy a inventar aroma, cuerpo ni final.</p><p><b>Función en el cóctel:</b> '+esc(p.fit)+'</p></div>';
  const best=d&&d.best&&d.best.length?d.best.map(x=>'<li><b>'+esc(x[0])+'</b>: '+esc(x[1])+'</li>').join(''):'<li>'+esc(p.fit)+'</li>';
- return '<button class="btn" onclick="S.bottleSelection=null;S.bottleContext=null;draw()">← Volver a ingredientes</button><h1 style="margin-top:14px">'+esc(name)+'</h1><p class="mut">'+esc(sel.kind==='principal'?'Recomendación principal':'Alternativa')+' · '+esc(p.style)+'</p>'+notes+'<div class="card"><h2>En qué cócteles funciona mejor</h2><ul>'+best+'</ul><p><b>Encaje recomendado:</b> '+esc(p.fit)+'</p></div><div class="card"><h2>Recetas de BARMASTER relacionadas</h2>'+(recipes.length?recipes.map(r=>'<p><a style="color:var(--gold)" onclick="openR('+r.id+')">'+esc(r.es)+'</a></p>').join(''):'<p class="mut">Todavía no hay una receta del catálogo asociada directamente a esta variante.</p>')+'</div><div class="card"><b>Alternativa del mismo perfil</b><p>'+esc(sel.kind==='principal'?p.alternative:p.recommended)+'</p><p class="mut">'+esc(sel.kind==='principal'?p.altNotes:p.notes)+'</p><button class="btn" onclick="S.bottleSelection={index:'+sel.index+',kind:\''+(sel.kind==='principal'?'alternativa':'principal')+'\'};draw()">Ver la otra botella</button></div>';
+ return '<button class="btn" onclick="S.bottleSelection=null;S.bottleContext=null;draw()">← Volver a ingredientes</button><h1 style="margin-top:14px">'+esc(name)+'</h1><p class="mut">'+esc(sel.kind==='principal'?'Recomendación principal':'Alternativa')+' · '+esc(p.style)+'</p>'+bottlePhotoHero(name)+notes+'<div class="card"><h2>En qué cócteles funciona mejor</h2><ul>'+best+'</ul><p><b>Encaje recomendado:</b> '+esc(p.fit)+'</p></div><div class="card"><h2>Recetas de BARMASTER relacionadas</h2>'+(recipes.length?recipes.map(r=>'<p><a style="color:var(--gold)" onclick="openR('+r.id+')">'+esc(r.es)+'</a></p>').join(''):'<p class="mut">Todavía no hay una receta del catálogo asociada directamente a esta variante.</p>')+'</div><div class="card"><b>Alternativa del mismo perfil</b><p>'+esc(sel.kind==='principal'?p.alternative:p.recommended)+'</p><p class="mut">'+esc(sel.kind==='principal'?p.altNotes:p.notes)+'</p><button class="btn" onclick="S.bottleSelection={index:'+sel.index+',kind:\''+(sel.kind==='principal'?'alternativa':'principal')+'\'};draw()">Ver la otra botella</button></div>';
 };
 
 
