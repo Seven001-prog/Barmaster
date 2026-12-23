@@ -1647,6 +1647,11 @@ const auditedPhotoURLs2026j={
 };
 R.filter(r=>!r.photo&&auditedPhotoURLs2026j[r.es]).forEach(r=>{r.photo=auditedPhotoURLs2026j[r.es];});
 
+
+/* Fotografía oficial para el último highball sin imagen: Wray & Nephew Jamaican Mule. */
+const auditedPhotoURLs2026k={"Overproof Rum & Ginger":"https://www.wrayandnephew.com/app/uploads/2024/06/Jamaicamule-ingredients.webp"};
+R.filter(r=>!r.photo&&auditedPhotoURLs2026k[r.es]).forEach(r=>{r.photo=auditedPhotoURLs2026k[r.es];});
+
 try{draw()}catch(e){console.error('BARMASTER startup error:',e);const a=document.getElementById('app');if(a)a.innerHTML='<section class="card"><h2>Error al iniciar BARMASTER</h2><p>Tus datos guardados no se han borrado.</p><pre style="white-space:pre-wrap">'+String(e&&e.stack||e)+'</pre></section>'}
 </script><script>
 if ('serviceWorker' in navigator) {
