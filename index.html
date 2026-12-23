@@ -1953,7 +1953,7 @@ R.filter(r=>!r.photo&&auditedPhotoURLs2026k[r.es]).forEach(r=>{r.photo=auditedPh
 
 
 /* Auditoría de graduaciones: nunca tratar una bebida alcohólica sin graduación confirmada como 0% vol. */
-Object.assign(ING,{
+const auditedAlcoholABV2026={
  mrosso:null,mbianco:null,mdry:null,
  jager:35,amaretto:null,baileys:17,licor43:31,frangelico:null,
  gmarnier:40,malibu:21,chartreuse:55,lillet:17,frambuesa:null,
@@ -1966,7 +1966,8 @@ Object.assign(ING,{
  jerez_pc:null,ron_coco:null,ramazzotti_rosato:null,rumchata:null,
  ramazzotti_limoncello:null,orange_bitters:null,elderflower:null,
  allspice:null,chipotle_bitters:null,durazno_licor:null,cassis:null
-});
+};
+Object.entries(auditedAlcoholABV2026).forEach(([k,v])=>{if(ING[k])ING[k][2]=v;});
 
 try{draw()}catch(e){console.error('BARMASTER startup error:',e);const a=document.getElementById('app');if(a)a.innerHTML='<section class="card"><h2>Error al iniciar BARMASTER</h2><p>Tus datos guardados no se han borrado.</p><pre style="white-space:pre-wrap">'+String(e&&e.stack||e)+'</pre></section>'}
 </script><script>
