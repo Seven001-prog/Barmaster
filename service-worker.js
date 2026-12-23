@@ -34,7 +34,7 @@ self.addEventListener('fetch', event => {
   if (request.mode === 'navigate') {
     event.respondWith((async () => {
       try {
-        const response = await fetch(new Request(request, { cache: 'reload' }));
+        const response = await fetch(request, { cache: 'reload' });
         if (response && response.ok) {
           const cache = await caches.open(CACHE_NAME);
           cache.put(request, response.clone());
