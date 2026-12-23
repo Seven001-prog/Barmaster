@@ -202,13 +202,13 @@ const bottlePhotos={
 const bottlePhotoThumb=name=>{
  const url=bottlePhotos[name];
  return url
-  ? '<span class="finder-thumb"><img src="'+esc(url)+'" alt="Botella '+esc(name)+'" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove();this.parentNode.textContent=\\'🥃\\'"></span>'
+  ? '<span class="finder-thumb"><img src="'+esc(url)+'" alt="Botella '+esc(name)+'" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove();this.parentNode.textContent=\'🥃\'"></span>'
   : '<span class="finder-thumb">🥃</span>';
 };
 const bottlePhotoHero=name=>{
  const url=bottlePhotos[name];
  return url
-  ? '<div class="bottle-hero"><img src="'+esc(url)+'" alt="Botella '+esc(name)+'" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display=\\'none\\';this.nextElementSibling.style.display=\\'flex\\'"><span style="display:none;flex-direction:column;align-items:center;gap:6px;font-size:38px;color:var(--mut)">🥃<small>Fotografía no disponible</small></span></div>'
+  ? '<div class="bottle-hero"><img src="'+esc(url)+'" alt="Botella '+esc(name)+'" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'flex\'"><span style="display:none;flex-direction:column;align-items:center;gap:6px;font-size:38px;color:var(--mut)">🥃<small>Fotografía no disponible</small></span></div>'
   : '<div class="bottle-hero no-photo">🥃<small>Fotografía pendiente de verificar</small></div>';
 };
 const ingredientIcon=(key,v)=>{
@@ -247,7 +247,7 @@ const ilist=()=>{
  });
  const alcohol=Object.entries(grouped).sort((a,b)=>a[0].localeCompare(b[0],'es')).map(([fam,items])=>
   '<section class="card"><h2>'+esc(fam)+' <span class="tag">'+items.length+'</span></h2><div class="brand-list">'+items.sort((a,b)=>a.name.localeCompare(b.name,'es')).map(x=>
-   '<button class="btn finder-item" onclick="openBottleByIndex('+x.index+',\\''+x.kind+'\\')">'+bottlePhotoThumb(x.name)+'<span class="finder-copy"><span class="finder-name">'+esc(x.name)+'</span><span class="finder-type">'+(x.kind==='principal'?'Recomendación principal':'Alternativa')+'</span></span><span class="finder-arrow" aria-hidden="true">›</span></button>'
+   '<button class="btn finder-item" onclick="openBottleByIndex('+x.index+',\''+x.kind+'\')">'+bottlePhotoThumb(x.name)+'<span class="finder-copy"><span class="finder-name">'+esc(x.name)+'</span><span class="finder-type">'+(x.kind==='principal'?'Recomendación principal':'Alternativa')+'</span></span><span class="finder-arrow" aria-hidden="true">›</span></button>'
   ).join('')+'</div></section>'
  ).join('');
  const ingredients=Object.entries(ING).filter(([k,v])=>{
