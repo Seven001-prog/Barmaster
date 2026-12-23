@@ -1590,6 +1590,18 @@ const auditedPhotoURLs2026g={
 };
 R.filter(r=>!r.photo&&auditedPhotoURLs2026g[r.es]).forEach(r=>{r.photo=auditedPhotoURLs2026g[r.es];});
 
+
+/* Octava tanda: sours, aperitivos y cócteles frutales con foto específica. */
+const auditedPhotoURLs2026h={
+  "Aperol Sour": "https://s3.us-east-2.amazonaws.com/pfimg1/013/d5/dd/d5dd133f534a8766e31a10842f0904ed_1280m.jpg",
+  "Aperol Gin Tonic": "https://deliciousmagazine.nl/app/uploads/2021/11/Aperol-gin-tonic-scaled.jpg",
+  "Ginger 43": "https://flavourselection.nl/previews/2021/4/24/media_708_581792_w960_crop.png",
+  "Jack Daniel’s Honey Lemonade": "https://cdn.uc.assets.prezly.com/bd33ae5e-d8eb-4df7-8fdb-588c31b061fe/Honey%20Lemonade%201%20.jpg",
+  "Smirnoff Green Apple Martini": "https://images.ctfassets.net/tlircn1cnxbm/6peeXkJzisXU6Xxt1iuwik/074fd3bcf8c431d6390beebbd03d0b42/11478321_green-apple-martini-mobile.jpg",
+  "Smirnoff Raspberry Lemonade": "https://saucey.com/cdn-cgi/image/width%3D500%2Cf%3Dauto%2Cq%3D90/https%3A/cdn.saucey.com/staging/collections/CO-XGIX0EUGS4-CMB/image_large/e55768ee8177a7b7.jpg"
+};
+R.filter(r=>!r.photo&&auditedPhotoURLs2026h[r.es]).forEach(r=>{r.photo=auditedPhotoURLs2026h[r.es];});
+
 try{draw()}catch(e){console.error('BARMASTER startup error:',e);const a=document.getElementById('app');if(a)a.innerHTML='<section class="card"><h2>Error al iniciar BARMASTER</h2><p>Tus datos guardados no se han borrado.</p><pre style="white-space:pre-wrap">'+String(e&&e.stack||e)+'</pre></section>'}
 </script><script>
 if ('serviceWorker' in navigator) {
