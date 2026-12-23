@@ -1575,6 +1575,21 @@ const auditedPhotoURLs2026f={
 };
 R.filter(r=>!r.photo&&auditedPhotoURLs2026f[r.es]).forEach(r=>{r.photo=auditedPhotoURLs2026f[r.es];});
 
+
+/* Séptima tanda: fotos específicas de marcas y clásicos de whisky/ron. */
+const auditedPhotoURLs2026g={
+  "GREY GOOSE L’Orange Vodka Soda": "https://www.greygoose.com/binaries/content/gallery/greygoose/cocktails/l-orange/grey-goose-l-orange-and-sparkling-water/lorange-soda-portrait-640x650.jpg",
+  "Golden Mojito": "https://www.jonathanpollock.com/galleryimages/_image154.jpg",
+  "Barceló Imperial Old Fashioned": "https://cocktaildetour.com/content/images/2025/10/Barcelo---Rum-Old-Fashioned-017.jpg",
+  "Jameson Orange Mule": "https://images.ctfassets.net/a0jflyse34gr/6tdwu3jtptNGUPcYyZsjgs/5e0e7634c2c1bf3fdea41939d22f5d26/orange_mule_1024x1024.webp?q=75&w=1080",
+  "Johnnie Walker Black Rob Roy": "https://images.ctfassets.net/6xd9bjrzzm9l/cb5c2a0facc06e4f6cbca211ae587d8a/f70aeb152bc7d3ae6e14e0b6aecfae07/thebar-johnniewalker-robroy-header.jpg?fit=pad&fm=webp&q=100&w=840",
+  "Manhattan de centeno": "https://thecoolerkeg.com/cdn/shop/articles/Rye_Manhattan.png?v=1777411299",
+  "MARTINI Bianco Spritz": "https://www.foodiesmagazine.nl/app/uploads/2025/07/MARTNI-Spritz-768x576-500x500-c-center.jpg",
+  "Fireball Apple Mule": "https://images.getbento.com/accounts/a96ccb680ef3af81411e0e9ef0356343/media/images/91688hh-blazin-apple-mule.jpg?auto=compress%2Cformat&cs=origin&fit=max&h=1800&w=1800",
+  "Scotch & Soda": "https://images.ctfassets.net/qbvb79w96uc8/78sbsInNlEYPLqcbeM7m5V/b751cab99af5c3785a1624f52a8034e5/johnny_walker_whisky_soda_highball_recipe_image.jpg"
+};
+R.filter(r=>!r.photo&&auditedPhotoURLs2026g[r.es]).forEach(r=>{r.photo=auditedPhotoURLs2026g[r.es];});
+
 try{draw()}catch(e){console.error('BARMASTER startup error:',e);const a=document.getElementById('app');if(a)a.innerHTML='<section class="card"><h2>Error al iniciar BARMASTER</h2><p>Tus datos guardados no se han borrado.</p><pre style="white-space:pre-wrap">'+String(e&&e.stack||e)+'</pre></section>'}
 </script><script>
 if ('serviceWorker' in navigator) {
