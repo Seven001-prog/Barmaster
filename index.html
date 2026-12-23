@@ -788,7 +788,21 @@ Object.assign(bottlePhotos,{
  "Capel Reservado Transparente 40°":"https://i5.walmartimages.cl/asr/4e32e5f8-f1fd-4b5e-9aa9-0ce47828de53.56e79434e4eb45302cfd48bd00c0cbee.png?odnBg=FFFFFF&odnHeight=612&odnWidth=612",
  "Capel 40° Doble Destilado Reservado Transparente":"https://i5.walmartimages.cl/asr/4e32e5f8-f1fd-4b5e-9aa9-0ce47828de53.56e79434e4eb45302cfd48bd00c0cbee.png?odnBg=FFFFFF&odnHeight=612&odnWidth=612"
 });
-const bottlePhotoUrl=name=>{
+\n/* Packshots revisados por búsqueda exacta de producto. */\nObject.assign(bottlePhotos,{
+  "Averna Amaro": "https://www.bswliquor.com/cdn/shop/files/AVERNA-750ml-1000-1000_2400x.png?v=1696797087",
+  "Gordon’s Sicilian Lemon": "https://cdn02.plentymarkets.com/q7p0kwea05gv/item/images/10255/full/94698c.jpg",
+  "Tanqueray Flor de Sevilla": "https://images.cdn.europe-west1.gcp.commercetools.com/723b2575-66c7-4d92-ae49-82bf1d168d26/00-299053-583756122-kdo7eM81.jpg",
+  "Tia Maria": "https://images.tcdn.com.br/img/img_prod/1199398/licor_tia_maria_700ml_813_1_c0656b2054f63763d5625fd1502cac37.jpeg",
+  "Pernod Absinthe": "https://hips.hearstapps.com/vader-prod.s3.amazonaws.com/1530218179-pernod-absinthe-1530218079.jpg?crop=1xw%3A1xh%3Bcenter%2Ctop&resize=980%3A%2A",
+  "Jägermeister Original": "https://www.drinksupermarket.com/media/catalog/product/j/a/jagermeister-liqueur-50cl.jpg",
+  "Don Julio Reposado": "https://www.drinkfinder.co.uk/cdn/shop/files/xxl_6022-don-julio-reposado.jpg?v=1753182615&width=1946",
+  "Capel Reservado Transparente 40°": "https://media.danmurphys.com.au/dmo/product/2000004186_6134021-2.png?impolicy=PROD_LG",
+  "Appleton Estate 12 Year Old": "https://wineemore.com/cdn/shop/files/app_rum_12_appleton12yo_jpg_1024x1024.jpg?v=1712909804",
+  "BACARDÍ Añejo Cuatro": "https://www.nestorliquor.com/cdn/shop/products/BacardiRumAnejo4Year.jpg?v=1601672715",
+  "Taylor’s Fine Tawny": "https://vinpusheren.dk/cdn/shop/files/TAYLORSFINETAWNYPORT.jpg?v=1699435565",
+  "Smirnoff Orange": "https://solidwineonline.com/cdn/shop/files/SmirnoffOrange.png?v=1706368968&width=1946",
+  "Smirnoff Watermelon": "https://shop.parkplazaliquor.com/cdn/shop/files/SmirnoffWatermelonVodka750ml.png?v=1742081443"
+});\nconst bottlePhotoUrl=name=>{
  if(!name)return '';
  let url=bottlePhotos[name]||'';
  if(!url){
@@ -797,11 +811,11 @@ const bottlePhotoUrl=name=>{
   if(match)url=match[1];
  }
  if(!url)return '';
- return url+(url.includes('?')?'&':'?')+'bm=20261223-2';
+ return url+(url.includes('?')?'&':'?')+'bm=20261223-3';
 };
 const bottlePhotoThumb=name=>{
  const original=bottlePhotoUrl(name);
- const url=original?'https://wsrv.nl/?url='+encodeURIComponent(original)+'&output=webp':'';
+ const url=original;
  return url
   ? '<span class="finder-thumb"><img src="'+esc(url)+'" data-original="'+esc(original)+'" alt="Botella '+esc(name)+'" loading="lazy" referrerpolicy="no-referrer" onerror="if(!this.dataset.fallback){this.dataset.fallback=\'1\';this.src=\'https://images.weserv.nl/?url=\'+encodeURIComponent(this.dataset.original);return}if(this.dataset.fallback===\'1\'){this.dataset.fallback=\'2\';this.src=this.dataset.original;return}this.remove();this.parentNode.textContent=\'🥃\'"></span>'
   : '<span class="finder-thumb">🥃</span>';
