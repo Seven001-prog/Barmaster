@@ -127,7 +127,7 @@ const num=v=>String(Math.round(v*100)/100).replace('.',',');
 const oz=v=>{const q=Math.round(v*4)/4;if(Math.abs(v-q)<.02){const w=Math.floor(q),f=F[String(q-w)]||'';return (w||!f?w:'')+f+' oz'}return num(v)+' oz'};
 const fmt=(ml,u)=>u=='ml'?num(ml)+' ml':u=='cl'?num(ml/10)+' cl':oz(ml/30);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const abv=r=>{let a=0,t=0,x=0;r.ing.forEach(([k,m,u])=>{if(m>0&&!u){if(ING[k][2]===null)x=1;a+=m*(ING[k][2]||0);t+=m}});return x?null:t?Math.round(a/t*10)/10:0};const abvT=r=>{const v=abv(r);return v===null?'no calculable (falta la graduación de un ingrediente)':v+'% vol (sin contar hielo ni ingredientes sin medida)'};
+const abv=r=>{let a=0,t=0,x=0;r.ing.forEach(([k,m,u])=>{if(m>0&&!u){if(ING[k][2]===null)x=1;a+=m*(ING[k][2]||0);t+=m}});return x?null:t?Math.round(a/t*10)/10:0};const abvT=r=>{const v=abv(r);return v===null?'no calculable (hay ingredientes sin graduación confirmada)':v+'% vol aprox. (según graduaciones de referencia; sin contar hielo ni ingredientes sin medida)'};
 const qty=i=>{const[k,a,b]=i;if(a===0)return b;if(b)return num(a*S.n)+' '+b;const m=a*S.n,o=['oz','ml','cl'].filter(u=>u!=S.unit).map(u=>fmt(m,u)).join(' · ');return '<b>'+fmt(m,S.unit)+'</b> <small>= '+o+'</small>'};
 const names=r=>[r.es,r.en,...(r.aka||[]),...r.ing.map(i=>ING[i[0]][0]+' '+(BR[i[0]]||[]).join(' '))].map(norm).join('|');
 const cats=[...new Set(R.map(r=>r.cat))];
@@ -1985,19 +1985,21 @@ if(bottleDetails["De Kuyper Crème de Menthe White"]){
  bottleDetails["De Kuyper Crème de Menthe White"].url="https://www.dekuyperusa.com/sites/default/files/2020-02/11128_DK_Website_329x834_DK_CremeDeMenthe_Clear_0.png";
 }
 const auditedAlcoholABV2026={
- mrosso:null,mbianco:null,mdry:null,
- jager:35,amaretto:null,baileys:17,licor43:31,frangelico:null,
- gmarnier:40,malibu:21,chartreuse:55,lillet:17,frambuesa:null,
- ron_bs:null,maraschino:32,chartreuse_y:43,cream_violette:null,
- irish:40,ron_jam:40,curacao:40,cacao_b:null,menta_v:null,
- vino_tinto:null,scotch:40,scotch_single:null,vodka_van:null,
- fruta_pasion:null,drambuie:null,absenta:null,peychaud:null,
- cherry_h:null,benedictine:40,peach_schn:null,menta_b:null,
- vino_blanco:null,falernum:null,grand_marnier:40,oporto:null,
- jerez_pc:null,ron_coco:null,ramazzotti_rosato:null,rumchata:null,
- ramazzotti_limoncello:null,orange_bitters:null,elderflower:null,
- allspice:null,chipotle_bitters:null,durazno_licor:null,cassis:null
-};
+ /* Graduación de referencia de la botella principal recomendada; las alternativas pueden variar. */
+ mrosso:15,mbianco:14.9,mdry:18,
+ jager:35,amaretto:28,baileys:17,licor43:31,frangelico:20,
+ gmarnier:40,malibu:21,chartreuse:55,lillet:17,frambuesa:16,
+ ron_bs:40,maraschino:32,chartreuse_y:43,cream_violette:20,
+ irish:40,ron_jam:40,curacao:40,cacao_b:24,menta_v:24,
+ vino_tinto:null,scotch:40,scotch_single:43,vodka_van:40,
+ fruta_pasion:17,drambuie:40,absenta:68,peychaud:null,
+ cherry_h:24,benedictine:40,peach_schn:15,menta_b:30,
+ vino_blanco:null,falernum:null,grand_marnier:40,oporto:19,
+ jerez_pc:19,ron_coco:35,ramazzotti_rosato:15,rumchata:13.75,
+ ramazzotti_limoncello:18,orange_bitters:null,elderflower:null,
+ allspice:null,chipotle_bitters:null,durazno_licor:null,cassis:18,
+ cerveza_lager:4.3,whisky_miel:35,pipeño:11.5,ron_spiced:35
+};;
 Object.entries(auditedAlcoholABV2026).forEach(([k,v])=>{if(ING[k])ING[k][2]=v;});
 
 try{draw()}catch(e){console.error('BARMASTER startup error:',e);const a=document.getElementById('app');if(a)a.innerHTML='<section class="card"><h2>Error al iniciar BARMASTER</h2><p>Tus datos guardados no se han borrado.</p><pre style="white-space:pre-wrap">'+String(e&&e.stack||e)+'</pre></section>'}
