@@ -822,7 +822,7 @@ const bottlePhotoThumb=name=>{
 };
 const bottlePhotoHero=name=>{
  const original=bottlePhotoUrl(name);
- const url=original?'https://wsrv.nl/?url='+encodeURIComponent(original)+'&output=webp':'';
+ const url=original;
  return url
   ? '<div class="bottle-hero"><img src="'+esc(url)+'" data-original="'+esc(original)+'" alt="Botella '+esc(name)+'" loading="lazy" referrerpolicy="no-referrer" onerror="if(!this.dataset.fallback){this.dataset.fallback=\'1\';this.src=\'https://images.weserv.nl/?url=\'+encodeURIComponent(this.dataset.original);return}if(this.dataset.fallback===\'1\'){this.dataset.fallback=\'2\';this.src=this.dataset.original;return}this.style.display=\'none\';this.nextElementSibling.style.display=\'flex\'"><span style="display:none;flex-direction:column;align-items:center;gap:6px;font-size:38px;color:var(--mut)">🥃<small>Fotografía no disponible</small></span></div>'
   : '<div class="bottle-hero no-photo">🥃<small>Fotografía pendiente de verificar</small></div>';
