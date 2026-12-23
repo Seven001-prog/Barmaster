@@ -1540,6 +1540,17 @@ const auditedPhotoURLs2026c={
 };
 R.filter(r=>!r.photo&&auditedPhotoURLs2026c[r.es]).forEach(r=>{r.photo=auditedPhotoURLs2026c[r.es];});
 
+
+/* Cuarta tanda: más fotografías de cócteles y serves de marca. */
+const auditedPhotoURLs2026d={
+  "Absolut Raspberri Mule": "https://www.extime.com/_next/image?q=100&url=https%3A%2F%2Fd1kvfoyrif6wzg.cloudfront.net%2Fassets%2Fimages%2F655%2F60238%2Fnone_3e97de0d1244fc706d2b118e5e16cc75_3e97de0.JPEG&w=3840",
+  "Jägermeister Orange Highball": "https://images.ctfassets.net/lzmdclvz8tzc/6jnssFVPE3KOvuNH0oFAvN/1d37e5e4dd99e21da0d10061c6be6544/JM_INT_ORANGE_25_JM_Orange_Flasche_frosted_45Grad_Longdrink_branded_07l_V2.png",
+  "Kantal Gin & Tonic": "https://www.booz.cl/_next/image?q=75&url=https%3A%2F%2Fd1ks0wbvjr3pux.cloudfront.net%2F24c4a3c7-6f93-40c1-b1a9-4e6232123669-lg.jpg&w=3840",
+  "Malibu & Piña": "https://www.pernod-ricard.com/sites/default/files/2021-06/malibu_lifestyle.jpeg",
+  "El Gobernador Especial Piscola": "https://www.chilegastronomia.cl/uploads/contenido/contenido_galeria/carousel_bf1c462e6ccd69c246bc766fd225a3d78a1e57a8.jpg"
+};
+R.filter(r=>!r.photo&&auditedPhotoURLs2026d[r.es]).forEach(r=>{r.photo=auditedPhotoURLs2026d[r.es];});
+
 try{draw()}catch(e){console.error('BARMASTER startup error:',e);const a=document.getElementById('app');if(a)a.innerHTML='<section class="card"><h2>Error al iniciar BARMASTER</h2><p>Tus datos guardados no se han borrado.</p><pre style="white-space:pre-wrap">'+String(e&&e.stack||e)+'</pre></section>'}
 </script><script>
 if ('serviceWorker' in navigator) {
