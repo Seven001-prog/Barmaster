@@ -256,6 +256,17 @@ const verifiedBottlePhotoBatch3={
 };
 Object.assign(bottlePhotos,verifiedBottlePhotoBatch3);
 delete bottlePhotos["Don Julio Reposado"];
+/* Cuarta tanda: complementos de barra y amari de marca. */
+const verifiedBottlePhotoBatch4={
+ "Ramazzotti Amaro":"https://en.h-h-shop.com/images/product_images/resized/Amaro-Ramazzotti-Kr-uterlik-r-1-lt-30-F-lli-Ramazzotti-2022-10-14UTC16-26-07_0.jpg",
+ "Giffard Crème de Framboise":"https://www.dunells.com/media/xvxpquyq/untitled-2025-12-10t160020-317.png?bgcolor=ffffff&mode=pad&saturation=0",
+ "Luxardo Amaretto":"https://grandwine-product-images.s3.amazonaws.com/LUXARDO-AMARETTO-750ML.webp",
+ "Scrappy’s Orleans Bitters":"https://assets-global.website-files.com/62c5a188e2198a60e6233605/62c5a188e2198a332623370f_orleans.jpg",
+ "Peychaud’s Bitters":"https://barrelbrothers.de/storage/1/resizes/600/magento/catalog/product/1/3/13978_5b40.png.webp",
+ "Cinzano Bianco":"https://www.bestwaywholesale.co.uk/img/products/1000/5/8000020000365.jpg"
+};
+Object.assign(bottlePhotos,verifiedBottlePhotoBatch4);
+delete bottlePhotos["Passoã"];
 const bottlePhotoThumb=name=>{
  const url=bottlePhotos[name];
  return url
