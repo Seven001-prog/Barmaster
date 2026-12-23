@@ -418,6 +418,7 @@ const verifiedBottlePhotoBatch18={
  "Absolut Juice Apple":"https://www.bswliquor.com/cdn/shop/products/absolut_juice_apple.png?v=1753126069&width=1400"
 };
 Object.assign(bottlePhotos,verifiedBottlePhotoBatch18);
+delete bottlePhotos["De Kuyper Crème de Menthe White"]; // No exact De Kuyper white-mint packshot found; do not substitute another brand.
 const bottlePhotoThumb=name=>{
  const url=bottlePhotos[name];
  return url
