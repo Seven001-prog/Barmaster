@@ -1,4 +1,4 @@
-const CACHE_NAME = 'barmaster-shell-v7';
+const CACHE_NAME = 'barmaster-shell-v8';
 const BASE_URL = self.registration.scope;
 const SHELL_FILES = [
   new URL('./', BASE_URL).href,
@@ -34,7 +34,7 @@ self.addEventListener('fetch', event => {
   if (request.mode === 'navigate') {
     event.respondWith((async () => {
       try {
-        const response = await fetch(request);
+        const response = await fetch(new Request(request, { cache: 'reload' }));
         if (response && response.ok) {
           const cache = await caches.open(CACHE_NAME);
           cache.put(request, response.clone());
