@@ -1602,6 +1602,28 @@ const auditedPhotoURLs2026h={
 };
 R.filter(r=>!r.photo&&auditedPhotoURLs2026h[r.es]).forEach(r=>{r.photo=auditedPhotoURLs2026h[r.es];});
 
+
+/* Novena tanda: imágenes exactas para recetas chilenas, sours y serves de marca. */
+const auditedPhotoURLs2026i={
+  "Appleton 12 Blue Mountain Serve": "https://cdn.sandals.com/sandals/sandals-blog/sandals-us/2026/04/AppletonCocktail-blue-mountain.jpg",
+  "Alto del Carmen Reservado Piscola": "https://courierlacoctelera.shop/cdn/shop/files/ChatGPT_Image_22_may_2025_17_05_51.png?v=1747948421",
+  "Spiced Old Fashioned de tequila": "https://images.ctfassets.net/hpoa7h16o9wc/65kDRJeUpebmPFCSOvrRan/de80b07a549491a1f663c99b5df3c2ec/21806768_repooldfashioned.jpg",
+  "Jägermeister Scharf Mule": "https://digitalcontent.api.tesco.com/v2/media/ghs/28ac9daf-2693-41ba-8309-9b1af252909a/f45af3a6-8744-4e40-abe9-c24a0f38da43_35184273.jpeg?h=960&w=960",
+  "Jägermeister Winter Mule": "https://drimaco.com/images/cocktails/hunters-apple.webp",
+  "Mistral Nobel Berries Sour": "https://images.squarespace-cdn.com/content/v1/66a9f409bf57771e5f68d98e/d903297a-874f-4a34-b515-d4b50c62487a/Berry%2BPisco%2BSour.png",
+  "STOLI Raspberry London Soda": "https://i5-mx.walmartimages.com/samsmx/images/product-images/img_large/981036749-3l.jpg?odnBg=FFFFFF&odnHeight=612&odnWidth=612",
+  "SKYY Pineapple Cooler": "https://topshelfwineandspirits.com/cdn/shop/products/ScreenShot2021-09-14at11.19.59AM.jpg?v=1675196511&width=1758",
+  "Jack Apple Fizz": "https://www.liquorland.co.nz/content/blog/post/Oct-Jack-Apple-Fizz_280.jpg",
+  "Abuelo Two Oaks Old Fashioned": "https://mir-s3-cdn-cf.behance.net/project_modules/max_1200/8a14d1148775313.62db22e0a7457.jpg",
+  "Capel Gran Pisco Old Fashioned": "https://catanpisco.com/assets/images/cocktailImages/Finals-Front_On/TheStoryteller-3212.webp",
+  "Jägermeister Manifest Old Fashioned": "https://jiggerandjoy.com/images/blog/old-fashioned-the-original-cocktail.png",
+  "Espíritu de los Andes Sour": "https://kolmenares.cl/cdn/shop/articles/Kolmenares_Blog_Pisco.jpg?v=1690036257",
+  "Pisco Berries Sour": "https://images.squarespace-cdn.com/content/v1/66a9f409bf57771e5f68d98e/d903297a-874f-4a34-b515-d4b50c62487a/Berry%2BPisco%2BSour.png",
+  "Tennessee Whiskey & Ginger": "https://images.ctfassets.net/f9z36dqlmpno/1yfxrskv4fctgYoPGBxzQz/9dea44fd7e0f555d8724ff2109bac269/AI_-_Jack_Daniel-s_Tennessee_Honey___Ginger_Ale.jpg",
+  "20th Century": "https://cdn.twistandtoast.com/uploads/2025/08/20th_century_cocktail-feature-2.jpeg"
+};
+R.filter(r=>!r.photo&&auditedPhotoURLs2026i[r.es]).forEach(r=>{r.photo=auditedPhotoURLs2026i[r.es];});
+
 try{draw()}catch(e){console.error('BARMASTER startup error:',e);const a=document.getElementById('app');if(a)a.innerHTML='<section class="card"><h2>Error al iniciar BARMASTER</h2><p>Tus datos guardados no se han borrado.</p><pre style="white-space:pre-wrap">'+String(e&&e.stack||e)+'</pre></section>'}
 </script><script>
 if ('serviceWorker' in navigator) {
