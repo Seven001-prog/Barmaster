@@ -352,6 +352,17 @@ const verifiedBottlePhotoBatch12={
  "Lustau Palo Cortado":"https://www.bodeboca.com/sites/default/files/wines/2017-01/bot-lustau-palo-cortado-peninsula.jpg"
 };
 Object.assign(bottlePhotos,verifiedBottlePhotoBatch12);
+/* Decimotercera tanda: licores de cassis, menta, falernum y absenta. */
+const verifiedBottlePhotoBatch13={
+ "John D. Taylor Velvet Falernum":"https://www.paramountliquor.com.au/media/catalog/product/6/2/62371-512-0.png",
+ "Lejay Crème de Cassis":"https://whiskeyd.com/cdn/shop/products/Lejay-Creme-De-Cassis-v2.png?v=1689596730",
+ "Marie Brizard Menthe Verte":"https://storage.googleapis.com/cheapest-liquor/products/Marie%20Brizard%20Green%20Mint%20700ml.webp",
+ "De Kuyper Crème de Menthe Green":"https://www.thebottleclub.com/cdn/shop/files/de-kuyper-creme-de-menthe-liqueur-50-cl-liqueurs-other-spirits-32841546301555.jpg?v=1703675996",
+ "La Fée Parisienne":"https://www.delmesaliquor.com/cdn/shop/products/lafeeparisenne_1024x1024.png?v=1639949496",
+ "Nocello":"https://www.irishdrinkshop.com/image/cache/catalog/Aperitifs/averna-amaro-776x1176-1000x1000h.jpg"
+};
+delete verifiedBottlePhotoBatch13["Nocello"];
+Object.assign(bottlePhotos,verifiedBottlePhotoBatch13);
 const bottlePhotoThumb=name=>{
  const url=bottlePhotos[name];
  return url
