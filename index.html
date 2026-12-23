@@ -1551,6 +1551,19 @@ const auditedPhotoURLs2026d={
 };
 R.filter(r=>!r.photo&&auditedPhotoURLs2026d[r.es]).forEach(r=>{r.photo=auditedPhotoURLs2026d[r.es];});
 
+
+/* Quinta tanda: serves oficiales y referencias exactas para cócteles de marca. */
+const auditedPhotoURLs2026e={
+  "Le Citron Grand Fizz": "https://cdn.webshopapp.com/shops/236537/files/455373271/grey-goose-vodka-citron-70cl.jpg",
+  "Rouge Royale": "https://saveurpress.fr/content/images/size/w1200/2026/03/grey-goose-berry-rouge.jpg",
+  "Absolut Peach Surrender": "https://www.reservebar.com/_next/image?q=75&url=https%3A%2F%2Fassets.liquidcommerce.co%2Fcatalog%2Fimages%2Fvul6zzecvdtqr74q0e8n.png&w=1080",
+  "Jameson Black Barrel Old Fashioned": "https://ik.imagekit.io/cvygf2xse/jamesonwhiskey/wp-content/uploads/2023/09/chocolate-old-fashioned-image.webp?tr=q-80%2Cw-800",
+  "Havana Special": "https://img1.elyerromenu.com/images/bar-restaurante-gourmet/habana-especial/img.webp",
+  "Speyside Whisky Highball": "https://tblg.k-img.com/restaurant/images/Rvw/175283/640x640_rect_637ff110855746ae4cbcc188551518d3.jpg",
+  "Absolut Pears Drop": "https://www.absolut.com/wp-content/uploads/recipe_absolut-pear-drop_16x9_f7fc3672ea40cc16abf1a4441e6d9f0c.jpg"
+};
+R.filter(r=>!r.photo&&auditedPhotoURLs2026e[r.es]).forEach(r=>{r.photo=auditedPhotoURLs2026e[r.es];});
+
 try{draw()}catch(e){console.error('BARMASTER startup error:',e);const a=document.getElementById('app');if(a)a.innerHTML='<section class="card"><h2>Error al iniciar BARMASTER</h2><p>Tus datos guardados no se han borrado.</p><pre style="white-space:pre-wrap">'+String(e&&e.stack||e)+'</pre></section>'}
 </script><script>
 if ('serviceWorker' in navigator) {
