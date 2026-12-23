@@ -1501,6 +1501,28 @@ const auditedPhotoURLs2026={
 };
 R.filter(r=>!r.photo&&auditedPhotoURLs2026[r.es]).forEach(r=>{r.photo=auditedPhotoURLs2026[r.es];});
 
+
+/* Segunda tanda de fotografías: clásicos y serves oficiales de marca. */
+const auditedPhotoURLs2026b={
+  "Chelada": "https://mycocktailrecipes.com/api/media/file/chelada_cocktail.png",
+  "Russian Spring Punch": "https://tasteiio.se/images/recipes/russian-spring-punch-iba.webp",
+  "Le Grand Fizz": "https://media.cntraveller.com/photos/611beb178c1b7286f1c11928/master/w_1600%2Cc_limit/GG4.jpg",
+  "Peartini": "https://www.greygoose.com/binaries/mobile/content/gallery/greygoose/cocktails/la-poire/appletini/appletini-portrait-640x650.jpg",
+  "Gin & Tonic Bombay Sapphire": "https://shop.bombaysapphire.com/cdn/shop/files/bombay-sapphire-gin-tonic-3.jpg?v=1713535771&width=580",
+  "Jamaican Daiquiri": "https://cdn.squaremeal.co.uk/recipes/236/images/jamaican-daquiri_04052021023908.jpg?fit=crop&h=800&w=600",
+  "Chilcano de Pisco": "https://cocktailfun.com/img/webp/chilcano.webp",
+  "Reposado Margarita": "https://www.patrontequila.com/binaries/content/gallery/patrontequila/recipes/patron-reposado/perfect-patr-n-margarita/repo-marg-portrait-640x650.jpg",
+  "Strawberry & Lemongrass Cooler": "https://www.greygoose.com/binaries/mobile/content/gallery/greygoose/cocktails/strawberry-lemongrass/strawberry-lemongrass-essences-sonic/strawberry-lemongrass-sonic-portrait.jpg",
+  "Watermelon & Basil Cooler": "https://www.greygoose.com/binaries/mobile/content/gallery/greygoose/cocktails/watermelon-basil/watermelon-basil-essences-sonic/watermelon-basil-sonic-portrait.jpg",
+  "White Peach & Rosemary Spritz": "https://www.greygoose.com/binaries/content/gallery/greygoose/cocktails/white-peach-rosemary/market-fresh/market-fresh-portrait.jpg",
+  "Sevilla Gin & Tonic": "https://images.ctfassets.net/vvbow7h7clgh/2FEYvOOVo8beMnFWaI3Qrp/da302a9e34ba0121263b7b2be511db71/eyJrZXkiOiJtZWRpYS9hMXFmdzJrci9zZXZpbGxhLXRvbmljLmpwZyIsImVkaXRzIjp7InJlc2l6ZSI6eyJoZWlnaHQiOjEwODAsIndpZHRoIjoxMDgwfX19-landsc_",
+  "Rangpur Gin & Tonic": "https://ginfling.nl/pub/media/catalog/product/cache/8981f8e3f39dfdcfb5ae82d173e66caa/t/a/tanqueray_rangpur_lime_gin_perfect_serve.jpg",
+  "Cuban Spiced & Cola": "https://www.costcutter.co.uk/~/media/images/recipes/2022-rum-month/spiced-coke/spiced-coke-listing-image.jpg?h=1000&w=1000",
+  "Spiced Daiquiri": "https://wineplanet.sk/www/files/ckfiles/image/Spiced-Daiquiri_Don-Q-Spiced-1.jpg",
+  "Tanqueray No. TEN Martini": "https://images.ctfassets.net/6xd9bjrzzm9l/c5f7cd2f0f97e559cb70bfd3e9f1e14e/ae45802cb4e6ca2fbbd11544cf782218/stanley-tuccis-signature-perfect-ten-martini.jpg?fit=pad&fm=webp&q=100&w=1024"
+};
+R.filter(r=>!r.photo&&auditedPhotoURLs2026b[r.es]).forEach(r=>{r.photo=auditedPhotoURLs2026b[r.es];});
+
 try{draw()}catch(e){console.error('BARMASTER startup error:',e);const a=document.getElementById('app');if(a)a.innerHTML='<section class="card"><h2>Error al iniciar BARMASTER</h2><p>Tus datos guardados no se han borrado.</p><pre style="white-space:pre-wrap">'+String(e&&e.stack||e)+'</pre></section>'}
 </script><script>
 if ('serviceWorker' in navigator) {
