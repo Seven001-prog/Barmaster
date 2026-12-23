@@ -1523,6 +1523,23 @@ const auditedPhotoURLs2026b={
 };
 R.filter(r=>!r.photo&&auditedPhotoURLs2026b[r.es]).forEach(r=>{r.photo=auditedPhotoURLs2026b[r.es];});
 
+
+/* Tercera tanda: fotografías de marca y recetas concretas para variantes. */
+const auditedPhotoURLs2026c={
+  "Absolut Mango Mule": "https://www.absolut.com/wp-content/uploads/recipe_absolut-mango-mule_16x9.jpg",
+  "Absolut Mango Mojito": "https://www.absolut.com/wp-content/uploads/recipe_absolut-mango-mojito_16x9.jpg",
+  "Jägermeister Mule": "https://www.dirckiii.nl/media/wysiwyg/Ja_germeister_Mule_Glas_en_fles.jpg",
+  "Jägermeister Cold Brew Coffee Tonic": "https://images.squarespace-cdn.com/content/v1/6531694f11fe2226fe7a2f55/1698712611762-RXRX67F1L1YJKSRV8S5Q/JMColdBrewSoda.jpg",
+  "Rob Roy": "https://minuman.com/cdn/shop/articles/51_ROB_ROY_ad5de5dc-57c2-49a6-b457-485495122106_600x600_crop_center.png?v=1750059931",
+  "Carajillo 43": "https://images.squarespace-cdn.com/content/v1/584f6bbef5e23149e5522201/1603295852501-1H89IWTGSW3S1SJUU0MI/SHAKEN%2BCARAJILLO.jpg?format=1000w",
+  "Fireball Apple Highball": "https://sc02.alicdn.com/kf/H39da1cc99dc14f36b791c41a54592fa0g.png",
+  "Honey Whiskey Sour": "https://drinkcentrum.cz/userfiles/eshop/recipe/image/honey_medovy_whisky_sour_cocktail.jpg",
+  "Aperol Margarita": "https://i0.wp.com/chefmimiblog.com/wp-content/uploads/2024/04/MG_8136.jpg?fit=640%2C458&ssl=1",
+  "Malibu Bay Breeze": "https://avozdaserra.com.br/sites/default/files/noticias/malibu-bay-breeze-recipe-7_0.jpg",
+  "Absolut Mandrin Punch": "https://api.mircate.com/5p1hp1d2t/CALL/PIMAPI/getImage/jux9er4tf08?filename=jux9er4tf08-ea5d042db4ab4b5fa8611664a4126bc3.jpg&quality=100"
+};
+R.filter(r=>!r.photo&&auditedPhotoURLs2026c[r.es]).forEach(r=>{r.photo=auditedPhotoURLs2026c[r.es];});
+
 try{draw()}catch(e){console.error('BARMASTER startup error:',e);const a=document.getElementById('app');if(a)a.innerHTML='<section class="card"><h2>Error al iniciar BARMASTER</h2><p>Tus datos guardados no se han borrado.</p><pre style="white-space:pre-wrap">'+String(e&&e.stack||e)+'</pre></section>'}
 </script><script>
 if ('serviceWorker' in navigator) {
