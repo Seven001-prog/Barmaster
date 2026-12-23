@@ -817,6 +817,18 @@ Object.assign(bottlePhotos,{
   "Jack Daniel’s Bonded": "https://cdn11.bigcommerce.com/s-hg93lnuu9r/images/stencil/1280x1280/products/22487/23377/jack-daniels-bonded-tennessee-whiskey__81893.1661872470.jpg?c=2%3Fimbypass%3Don",
   "Jameson Caskmates IPA Edition": "https://raretequilas.com/cdn/shop/products/Studio_Project-2022-06-16T131231.979_1200x1200.jpg?v=1660771473"
 });
+
+/* Reemplazos con fotografías de producto verificadas por búsqueda visual */
+Object.assign(bottlePhotos,{
+ "Gordon’s Sicilian Lemon": "https://emporiomilao.com.br/wp-content/uploads/2025/12/Gin-Gordons-Sicilian-Lemon.png",
+ "Tia Maria": "https://images.tcdn.com.br/img/img_prod/774261/licor_tia_maria_cafe_700ml_1313_1_1ba55cf48573f1a161794cfd456f6f39.jpg",
+ "Heineken Original": "https://azseller.s3.amazonaws.com/5fde132ca9cc36749c65b7c4/items/059d6c1e-46d6-458c-9758-a74d92c83875/1200/4a64c66d-60d4-438d-a0ee-80aee50da42f.png",
+ "Jägermeister Original": "https://www.drinksupermarket.com/media/catalog/product/j/a/jagermeister-liqueur-50cl.jpg",
+ "Bombay Sapphire Sunset": "https://www.drinksupermarket.com/media/catalog/product/b/o/bombay-sapphire-sunset-gin-70cl_1.jpg",
+ "Don Julio Reposado": "https://woodencork.com/cdn/shop/products/Don-Julio-Reposado.jpg?v=1699066704",
+ "Pernod Absinthe": "https://hips.hearstapps.com/vader-prod.s3.amazonaws.com/1530218179-pernod-absinthe-1530218079.jpg?crop=1xw%3A1xh%3Bcenter%2Ctop&resize=980%3A%2A",
+ "Tanqueray Flor de Sevilla": "https://images.cdn.europe-west1.gcp.commercetools.com/723b2575-66c7-4d92-ae49-82bf1d168d26/00-299053-583756122-kdo7eM81.jpg"
+});
 const bottlePhotoUrl=name=>{
  if(!name)return '';
  let url=bottlePhotos[name]||'';
