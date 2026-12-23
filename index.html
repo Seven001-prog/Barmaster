@@ -239,6 +239,23 @@ const verifiedBottlePhotoBatch2={
  "Don Julio Reposado":"https://shop.monafaro.ch/assets/products/50954.main.640.640.jpg"
 };
 Object.assign(bottlePhotos,verifiedBottlePhotoBatch2);
+/* Tercera tanda: licores, aperitivos y vermuts con packshot coincidente. */
+const verifiedBottlePhotoBatch3={
+ "Baileys Original Irish Cream":"https://api-runner.a-ok.app/static/images/aokwQPA6ye9xEl3MxHTIjvqWAe5H_Ts-LHtmKH9_6VOw56aYUTUxvdhutk10avJUCwhEpi5OLPgV9yHQDwBBB_hiwqsqHLhNTKH-YgdZni7ob4Yvxvju8e0wjYvcQnKAotf_Tlft3KQ304dssXHnxjksVz8C0jAJzHsNETzh6qJps_WSsfWLKc9",
+ "Carolans Irish Cream":"https://anbl-1.azureedge.net/img/product/10527-B.jpg?fv=600F90E4894957FA18FBEAC071EB1671",
+ "Amaro Montenegro":"https://tottenhamwine.com/cdn/shop/files/5D3D0CAE-76DD-4331-B086-7EEC09258227_2000x.png?v=1737471870",
+ "Chambord":"https://lavinoteca.vtexassets.com/arquivos/ids/157793-800-auto?aspect=true&height=auto&v=637260427601100000&width=800",
+ "Galliano L’Autentico":"https://cdn11.bigcommerce.com/s-0ddlsmhg83/images/stencil/836x836/products/14931/15240/galliano-lautentico-liqueur-375ml__38706.1767459839.jpg?c=1",
+ "Bols Peach":"https://d5l1pnk7dv8vr.cloudfront.net/ARTICOLI/L_1598.png",
+ "Passoã":"https://www.passoa.com/files/product/Passoa-bottle.png",
+ "Noilly Prat Original Dry":"https://digitalcontent.api.tesco.com/v2/media/ghs/70360f98-872f-4eba-80c5-a8307d14c5b0/0869e352-cb6d-4d6f-a33d-8aa9a4be1fb9_18882612.jpeg",
+ "Cinzano Rosso":"https://www.bestwaywholesale.co.uk/img/products/1000/2/8000020000372.jpg",
+ "Cynar":"https://maneliquor.com.au/cdn/shop/files/Cynar_800x.png?v=1754531001",
+ "Cherry Heering":"https://www.bittersandbottles.com/cdn/shop/products/heering-cherry-liqueur.jpg?v=1642905810",
+ "Angostura Aromatic Bitters":"https://shakerandspoon.com/cdn/shop/files/item_63925079c78cb-31c202e8-1b85-4997-b99e-0ebc2f1bd6e6.jpg?crop=center&height=1000&v=1761857952&width=1000"
+};
+Object.assign(bottlePhotos,verifiedBottlePhotoBatch3);
+delete bottlePhotos["Don Julio Reposado"];
 const bottlePhotoThumb=name=>{
  const url=bottlePhotos[name];
  return url
